@@ -23,7 +23,7 @@ Skills are never nested in group folders, because Codex finds skills only one le
 | Productivity | Consulting, hand-off, writing for agents, codebase design, design patterns |
 | Principles (`principle-*`) | Six rules of judgement, one question each; their core is always on through `rules/engineering-defaults.md` |
 
-Every skill is model-invoked: the user, an agent, a worker or another skill can call it by name, and the agent can pick it when the task matches its description. No skill sets `disable-model-invocation` (Claude Code) or `policy.allow_implicit_invocation: false` (Codex), because either one stops workers from loading it. Naming rules are in [`AGENTS.md`](AGENTS.md). Many skills are forked from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [`LICENSE-mattpocock`](LICENSE-mattpocock)); [`UPSTREAM.md`](UPSTREAM.md) maps their names.
+Every skill is model-invoked: the user, an agent, a worker or another skill can call it by name, and the agent can pick it when the task matches its description. No skill sets `disable-model-invocation` (Claude Code) or `policy.allow_implicit_invocation: false` (Codex), because either one stops workers from loading it. Naming rules are in [`AGENTS.md`](AGENTS.md). Many skills are forked from [mattpocock/skills](https://github.com/mattpocock/skills). License: [MIT](LICENSE).
 
 ## Install
 
