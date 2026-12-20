@@ -1,6 +1,6 @@
-# karim-skills
+# kstack
 
-Agent skills and rules for Claude Code and Codex, shipped as one plugin.
+Agent skills and rules for Claude Code and Codex. Clone it, run one script, `git pull` to update.
 
 ## Structure
 
@@ -9,13 +9,10 @@ skills/<name>/          one folder per skill, directly under skills/
   SKILL.md              the skill: name, description, instructions
   agents/openai.yaml    Codex display name and invocation policy
   *.md                  reference files the skill loads when needed
-rules/*.md              always-on instructions, installed by a script
-output-styles/          Claude Code output styles (Brief), installed by the same script
+rules/*.md              always-on instructions
+output-styles/          Claude Code output styles (Brief)
 hooks/                  Claude Code hooks the Brief style relies on
-scripts/install-rules.sh
-.claude-plugin/         Claude Code plugin and marketplace manifests
-.codex-plugin/          Codex plugin manifest
-.agents/plugins/        Codex marketplace manifest
+install.sh              links all of the above into Claude Code and Codex
 ```
 
 Skills are never nested in group folders, because Codex finds skills only one level deep. [`skills/README.md`](skills/README.md) lists them in three groups:
@@ -30,81 +27,44 @@ Every skill is model-invoked: the user, an agent, a worker or another skill can 
 
 ## Install
 
-### Skills
-
-The repo is one plugin with a manifest for each tool: [`.claude-plugin/`](.claude-plugin) for Claude Code, [`.codex-plugin/`](.codex-plugin) and [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) for Codex.
-
-Claude Code:
-
 ```bash
-claude plugin marketplace add Med-Karim-Ben-Boubaker/karim-skills
-claude plugin install karim-skills@karim-skills
+git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
+~/kstack/install.sh --dry-run
+~/kstack/install.sh
 ```
 
-Codex:
+The script links every skill, rule and output style into the clone, so the tools read the files in it:
+
+| Tool | Skills | Rules | Also |
+|---|---|---|---|
+| Claude Code | `~/.claude/skills/<name>` | `~/.claude/rules/<rule>.md` | the `Brief` output style in `~/.claude/output-styles/`, and three hooks from [`hooks/`](hooks) added to `~/.claude/settings.json` |
+| Codex | `~/.agents/skills/<name>` | one managed block in `~/.codex/AGENTS.md` | nothing: Codex has no output styles or hooks |
+
+The hooks are a per-prompt reminder of the reply shape and a checker that holds HTML artifacts to a page budget. The script backs up `settings.json` first, sets `outputStyle`, and leaves other settings and hooks alone. Why and how much the Brief style helps: [the research](docs/research/2026-12-14-brief-dense-replies-and-artifacts.md) and [the evals](output-styles/evals/results/iteration-2/benchmark.md). Codex's own `~/.codex/rules/*.rules` files are command-approval policies, not instructions, and the script doesn't touch them.
+
+Run `--dry-run` first and show the user what would change. The script skips any skill, rule or style whose name is already taken by something that isn't one of its links. Report those to the user, and use `--force` only if they agree to replace them. `--claude` or `--codex` limits the run to one tool, and `--remove` uninstalls. Skills are called by their plain names, `/tdd` or `/write-pr`, with no prefix. Start a new session to load them.
+
+## Browser tools (optional)
+
+[`use-browser`](skills/use-browser/SKILL.md) drives `agent-browser` and `opencli`, and records video with `ffmpeg`. A script installs them, skipping what is already there:
 
 ```bash
-codex plugin marketplace add Med-Karim-Ben-Boubaker/karim-skills
-codex plugin add karim-skills@karim-skills
-```
-
-Done when `claude plugin list` or `codex plugin list` shows `karim-skills`. The skills load in the next new session.
-
-### Rules
-
-Plugins can't install rules in either tool, so a script does it from a clone of this repo. Claude Code reads each rule from `~/.claude/rules/`; Codex reads them from one managed block in `~/.codex/AGENTS.md`, leaving the rest of that file alone. (Codex's own `~/.codex/rules/*.rules` files are command-approval policies, not instructions; the script doesn't touch them.)
-
-```bash
-git clone https://github.com/Med-Karim-Ben-Boubaker/karim-skills ~/karim-skills
-~/karim-skills/scripts/install-rules.sh --dry-run
-~/karim-skills/scripts/install-rules.sh
-```
-
-For Claude Code it also installs the `Brief` output style ([`output-styles/brief.md`](output-styles/brief.md)) and three hooks from [`hooks/`](hooks): a per-prompt reminder of the reply shape, and a checker that holds HTML artifacts to a page budget. It sets `outputStyle` and adds the hooks to `~/.claude/settings.json`, backing it up first and leaving other settings and hooks alone. Why and how much it helps: [the research](docs/research/2026-12-14-brief-dense-replies-and-artifacts.md) and [the evals](output-styles/evals/results/iteration-2/benchmark.md). Codex has no output styles or hooks, so it gets only the rules.
-
-Run `--dry-run` first and show the user what would change. The script links Claude rules and the style, and the hooks run from the clone, so a `git pull` updates them; rerun it after a pull for Codex. It skips any rule file in `~/.claude/rules/` that isn't one of its links: report those to the user, and use `--force` only if they agree. `--claude` or `--codex` limits it to one tool; `--remove` uninstalls.
-
-### Browser tools (optional)
-
-[`use-browser`](skills/use-browser/SKILL.md) drives `agent-browser` and `opencli`, and records video with `ffmpeg`. Plugins can't install programs, so a script does it, skipping what is already there:
-
-```bash
-~/karim-skills/scripts/install-browser-tools.sh --dry-run
-~/karim-skills/scripts/install-browser-tools.sh
+~/kstack/scripts/install-browser-tools.sh --dry-run
+~/kstack/scripts/install-browser-tools.sh
 ```
 
 `opencli` also needs its Browser Bridge extension in your Chrome, added by hand; `opencli doctor` checks it.
 
-### Update
-
-Claude Code:
+## Update
 
 ```bash
-claude plugin marketplace update karim-skills
-claude plugin update karim-skills@karim-skills
+git -C ~/kstack pull
+~/kstack/install.sh
 ```
 
-Codex:
+- `pull` alone updates every changed skill, rule, style and hook in Claude Code, because they are all links into the clone.
+- Rerun `install.sh` after a pull that adds or removes skills, rules or styles. It links new ones and drops links whose source is gone.
+- Codex keeps a copy of the rules in `~/.codex/AGENTS.md`, so for Codex rerun it after every pull.
+- Edits to the clone take effect at once, with no pull. Find the clone with `readlink -f ~/.claude/skills/tdd`.
 
-```bash
-codex plugin marketplace upgrade karim-skills
-```
-
-Rules, from the clone the user installed them from (`~/karim-skills` above; find it with `readlink -f ~/.claude/rules/brief-replies.md` if unsure):
-
-```bash
-git -C <clone> pull
-<clone>/scripts/install-rules.sh --dry-run
-<clone>/scripts/install-rules.sh
-```
-
-- Claude Code reads rules through links into the clone, so the `pull` already updates changed rules; the script only links rules that are new.
-- Codex holds a copy in `~/.codex/AGENTS.md`, so rerun the script after every pull, or Codex keeps the old text.
-- When the user edits a rule in the clone without pulling, Claude sees it at once; rerun the script for Codex.
-- When the dry run reports a rule as skipped, a file of that name in `~/.claude/rules/` is not one of the script's links, for example a link from an older setup. Tell the user which files, and rerun with `--force` only if they agree to replace them.
-
-Start a new session after any update, so both tools load the new skills and rules.
-
-## Release
-
-Every skill is listed in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) as `./skills/<name>`. To release, raise `version` to the same value in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` in one commit, then push to `main`. Both tools cache by version, so a push without a new version doesn't reach installed copies.
+Start a new session after an update.

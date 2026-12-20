@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Check the skills repo: frontmatter, manifest, skill references, relative links and description budgets."""
-import json
+"""Check the skills repo: frontmatter, skill references, relative links and description budgets."""
 import os
 import re
 import sys
@@ -55,16 +54,6 @@ def main():
         total_model_words += words
     if total_model_words > MODEL_DESCRIPTION_TOTAL_MAX:
         errors.append(f"descriptions total {total_model_words} words, budget {MODEL_DESCRIPTION_TOTAL_MAX}")
-
-    manifest = json.load(open(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
-    listed = {entry.rstrip("/").split("/")[-1] for entry in manifest.get("skills", [])}
-    for name in sorted(set(names) - listed):
-        errors.append(f".claude-plugin/plugin.json: skills/{name} is not listed")
-    for name in sorted(listed - set(names)):
-        errors.append(f".claude-plugin/plugin.json: lists missing skill {name}")
-    codex = json.load(open(os.path.join(ROOT, ".codex-plugin", "plugin.json")))
-    if codex.get("version") != manifest.get("version"):
-        errors.append("plugin versions differ between .claude-plugin and .codex-plugin")
 
     for folder, _, files in os.walk(ROOT):
         if any(part in folder for part in ("/.git", "/resources", "/node_modules")):

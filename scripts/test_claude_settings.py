@@ -7,7 +7,7 @@ spec = importlib.util.spec_from_file_location(
 cs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cs)
 
-REPO = "/r/karim-skills"
+REPO = "/r/kstack"
 OTHER = {"hooks": [{"type": "command", "command": "orca-hook"}]}
 
 

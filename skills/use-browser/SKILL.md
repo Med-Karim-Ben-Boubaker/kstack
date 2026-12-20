@@ -19,7 +19,7 @@ Use no other browser tool (Playwright MCP, chrome-devtools MCP, Claude in Chrome
 
 ## 1. Check the tools are there
 
-Run `command -v agent-browser opencli ffmpeg`. If one the job needs is missing, stop and give the user the install command: `scripts/install-browser-tools.sh` in the karim-skills clone, or `npm i -g agent-browser && agent-browser install` and `npm i -g @jackwener/opencli`. Never install on your own. `ffmpeg` is needed for video. `opencli doctor` checks that its Chrome extension is connected.
+Run `command -v agent-browser opencli ffmpeg`. If one the job needs is missing, stop and give the user the install command: `scripts/install-browser-tools.sh` in the kstack clone, or `npm i -g agent-browser && agent-browser install` and `npm i -g @jackwener/opencli`. Never install on your own. `ffmpeg` is needed for video. `opencli doctor` checks that its Chrome extension is connected.
 
 ## 2. Test, dogfood and debug with agent-browser
 
