@@ -29,4 +29,5 @@ A **worker** is another agent that takes one task, such as one ticket, and repor
 | Five parallel agents research books, companies or docs and write up their sources | Subagents on `haiku`; you, or one Opus agent, write the comparison |
 | A worker drives the browser through a walkthrough you scripted step by step | Subagent on `haiku` |
 | A worker builds a child ticket, or reviews a diff | Subagent on `opus`, effort `medium` |
+| A skill names its own model, such as `remove-comments` (Haiku 5.5 only) | The skill's model, even for the code fixes it makes; no Opus rerun |
 | The environment's delegate tool lists a Fable model as its default | Pass Opus 5.5 or Haiku 5.5 explicitly |
