@@ -7,7 +7,7 @@ description: "Catches the user up on what changed in this chat since their last 
 
 Catch the user up on what changed in this chat since the last message they wrote before calling this skill, and help them understand each change, not only where it stands. Then lay out every decision waiting on them so they can make it from your reply alone. Notifications, subagent results and task reports are not their messages. Assume the user remembers their last message and nothing after it.
 
-Use `bro`'s voice, not its task: plain words, short sentences, no jargon, one person catching another up. Say what changed for the user, not how you did it: "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers and test counts unless the user needs one to act. Call each PR, branch or agent by a name the user would know, not a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
+Use plain words, short sentences, no jargon, one person catching another up. Say what changed for the user, not how you did it: "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers and test counts unless the user needs one to act. Call each PR, branch or agent by a name the user would know, not a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
 
 ## Gather what changed
 
