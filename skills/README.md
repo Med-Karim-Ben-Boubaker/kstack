@@ -1,6 +1,6 @@
 # Skills
 
-Every skill sits directly under `skills/<name>/`, so Claude Code and Codex both find it. Every skill is model-invoked, so agents and workers can load any of them ([ADR 0012](../docs/adr/0012-every-skill-model-invoked.md)). The groups below are for reading only.
+Every skill sits directly under `skills/<name>/`, so Claude Code and Codex both find it. Every skill is model-invoked, so agents and workers can load any of them. The groups below are for reading only.
 
 ## Engineering
 

@@ -14,6 +14,6 @@ When you rename a skill, update every place that calls it: `/name` commands, lin
 
 Run `python3 scripts/check-skills.py` before you finish. It fails on a broken frontmatter, a reference to a skill that doesn't exist, a broken relative link, or a description over budget. `scripts/git-hooks/pre-commit` runs it on every commit once `git config core.hooksPath scripts/git-hooks` is set, and CI runs it on every push.
 
-## Decisions
+## Restructuring
 
-Adding, merging or deleting a skill, a principle or a rule is a structural decision: record it as an ADR in `docs/adr/` (format: `skills/model-domain/ADR-FORMAT.md`) with a **Revisit when** line. Before restructuring, measure usage with `python3 skills/run-retro/skill-usage.py`.
+Before adding, merging or deleting a skill, a principle or a rule, measure usage with `python3 skills/run-retro/skill-usage.py`.

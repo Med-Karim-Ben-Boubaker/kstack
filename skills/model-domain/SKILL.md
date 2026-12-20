@@ -67,4 +67,4 @@ When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up:
 
 Offer an ADR only for a decision that passes all three tests under **When to offer an ADR** in [ADR-FORMAT.md](./ADR-FORMAT.md): hard to reverse, surprising without context, the result of a real trade-off. Use the format in that file.
 
-**Sources:** Eric Evans, *Domain-Driven Design* (2003) and *Domain-Driven Design Reference* (2015) for ubiquitous language and knowledge crunching; Michael Nygard, "Documenting Architecture Decisions" (2011) for the ADR. Full table: `docs/research/2026-12-18-sources-simplicity-root-causes.md`.
+**Sources:** Eric Evans, *Domain-Driven Design* (2003) and *Domain-Driven Design Reference* (2015) for ubiquitous language and knowledge crunching; Michael Nygard, "Documenting Architecture Decisions" (2011) for the ADR.
