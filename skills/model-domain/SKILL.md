@@ -65,6 +65,6 @@ When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up:
 
 ### Offer ADRs sparingly
 
-Offer an ADR only for a decision that passes all three tests under **When to offer an ADR** in [ADR-FORMAT.md](./ADR-FORMAT.md): hard to reverse, surprising without context, the result of a real trade-off. Use the format in that file.
+Offer an ADR only for a decision that passes all three tests under **When to offer an ADR** in [ADR-FORMAT.md](./ADR-FORMAT.md): hard to reverse, surprising without context, the result of a real trade-off. Use the format in that file. When `grilling` calls you, write the ADR without offering it: the user asked for decisions to be saved as they settle.
 
 **Sources:** Eric Evans, *Domain-Driven Design* (2003) and *Domain-Driven Design Reference* (2015) for ubiquitous language and knowledge crunching; Michael Nygard, "Documenting Architecture Decisions" (2011) for the ADR.

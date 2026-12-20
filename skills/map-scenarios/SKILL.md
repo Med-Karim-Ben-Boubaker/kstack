@@ -44,13 +44,13 @@ For each failure, trace the **cascade**: write its effect at the caller, then at
 
 ## 4. Map the examples with the user
 
-The user owns the domain, so the domain rows are theirs to confirm. Run **Example Mapping** in rounds, in `consult`'s format (at most three questions per round, each with a recommended answer):
+The user owns the domain, so the domain rows are theirs to confirm. Run **Example Mapping** in rounds, in `grilling`'s format (the native question dialog, at most three questions per dialog, each with a recommended answer):
 
 - **Rules** the behaviour follows, each confirmed through a concrete **example** and its outcome: "A Flächennutzungsplan at the address. I recommend: the workflow continues and shows it as a hint. Yes?"
 - The **decision table** of step 3, shown as a matrix when it has two axes (with agent / without agent × statute only / zonal plan that changes the statute).
 - **Personas**: how this user really acts, what they try that is out of scope, what must be declined.
 
-An example whose outcome nobody can state yet is a **question**, never a row. When `consult` is running, these are its behaviour rounds.
+An example whose outcome nobody can state yet is a **question**, never a row. When `grilling` is running, these are its behaviour rounds.
 
 ## 5. Cut and hand off
 

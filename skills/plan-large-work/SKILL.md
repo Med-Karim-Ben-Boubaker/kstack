@@ -11,8 +11,8 @@ The map's body, the ticket body, an example map and the tracker mechanics are in
 
 The user brings a loose idea.
 
-1. **Name the destination.** Call the Skill tool with "consult" to agree what this map leads to: a spec to hand off, a decision to lock, or a change made in place. The destination fixes the scope, so it is settled first.
-2. **Map the frontier.** Consult again, breadth-first this time: fan out across the whole space to surface the open decisions and the first ones takeable now, instead of going deep on one. If no fog remains (the way is already clear and the whole job fits one session), the work needs no map: say so and ask the user how to proceed.
+1. **Name the destination.** Call the Skill tool with "grilling" to agree what this map leads to: a spec to hand off, a decision to lock, or a change made in place. The destination fixes the scope, so it is settled first.
+2. **Map the frontier.** Grill again, breadth-first this time: fan out across the whole space to surface the open decisions and the first ones takeable now, instead of going deep on one. If no fog remains (the way is already clear and the whole job fits one session), the work needs no map: say so and ask the user how to proceed.
 3. **Create the map** (label `plan:map`): Destination and Notes filled in, Decisions so far empty, the fog sketched into **Not yet specified**, and whatever naming the destination ruled out listed under **Out of scope**.
 4. **Create the tickets you can specify now** as child issues of the map, each with its `plan:<type>` label. Then, in a second pass, wire the blocking edges and cross-references with the real ids: issues need ids before they can point at each other, and a placeholder `#<n>` auto-links to an unrelated issue.
 5. **Start the research.** For each `plan:research` ticket, claim it, then start a subagent on Haiku 5.5 with a fresh context window that calls the Skill tool with "research", in parallel. Tell it to post its cited findings as the ticket's resolution comment instead of a file in the repo (the comment is where every later session will look, and a file in this working tree would reach no one), close the ticket, and add the ticket's line to the map's Decisions so far.
@@ -37,7 +37,7 @@ When nothing is left to decide (every ticket closed or out of scope, Not yet spe
 |---|---|---|---|
 | `research` | agent alone | a subagent calling the Skill tool with "research"; findings cited in the resolution | a decision waits on a fact outside the repo: docs, a third-party API, a knowledge base |
 | `prototype` | with the user | calling the Skill tool with "prototype"; the prototype linked from the ticket | "how should it look" or "how should it behave" is the question, and something concrete to react to settles it faster than talk |
-| `consultation` | with the user | calling the Skill tool with "consult"; the confirmed contract is the answer | a decision about goal, scope, behaviour, terms or structure. The default type. |
+| `consultation` | with the user | calling the Skill tool with "grilling"; the confirmed list of settled decisions is the answer | a decision about goal, scope, behaviour, terms or structure. The default type. |
 | `task` | the agent where it can, else the user from a checklist | doing the work; the answer records what was done and the facts later tickets need (where credentials live, new URLs, row counts) | manual work must happen before a decision can be made: signing up for a service to judge its API, getting access, moving data to see its shape |
 
 A ticket worked with the user resolves only through that live exchange: answering the user's side yourself defeats the ticket.
