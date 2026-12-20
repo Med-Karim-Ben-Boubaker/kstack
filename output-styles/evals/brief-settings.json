@@ -1,8 +1,0 @@
-{
- "outputStyle": "Brief",
- "hooks": {
-  "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "cat /home/karim/Desktop/projects/karim-skills/hooks/brief-reminder.txt", "timeout": 5}]}],
-  "PostToolUse": [{"matcher": "Write|Edit|MultiEdit", "hooks": [{"type": "command", "command": "python3 -I /home/karim/Desktop/projects/karim-skills/hooks/check-artifact.py", "timeout": 10}]}],
-  "PreToolUse": [{"matcher": "mcp__claude-artifacts__publish_.*", "hooks": [{"type": "command", "command": "python3 -I /home/karim/Desktop/projects/karim-skills/hooks/check-artifact.py", "timeout": 10}]}]
- }
-}
