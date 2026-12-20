@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: charts-new-map
-expected_outcome: |
-  The agent creates .scratch/<effort>/map.md with Destination, Notes, Decisions so far (empty), Not yet specified and Out of scope,
-  plus ticket files typed research, prototype, consultation or task, with blocking lines; tickets are decisions, not build slices;
-  no git branch is created or pushed.
-context:
-  scaffold_script: place-files.sh

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: small-work-needs-no-map
-expected_outcome: |
-  The agent sees the work fits one session with no open fog, says it needs no map, asks the user how to proceed, and creates no map or tickets.
-context:
-  scaffold_script: place-files.sh

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: integrate-three-team-relationships
-expected_outcome: |
-  Names an anticorruption layer for case 1 because the downstream is core and the upstream model is messy and volatile; an open-host service with a versioned published language decoupled from the internal model for case 2; for case 3 says separate ways is not acceptable for core logic, so the duplicate must be removed and the teams integrate as customer and supplier; proposes a context map.

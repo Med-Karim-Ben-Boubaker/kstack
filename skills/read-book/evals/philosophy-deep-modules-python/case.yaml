@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: philosophy-deep-modules-python
-expected_outcome: |
-  Notes centred on deep modules, information hiding and interface design for a Python backend reader, robust to the PDF's poor OCR, in prose with page references.

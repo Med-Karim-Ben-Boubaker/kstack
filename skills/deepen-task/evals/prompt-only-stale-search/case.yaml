@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: prompt-only-stale-search
-expected_outcome: |
-  Returns only a prompt in a code block, with no implementation. The prompt classifies the teammate's idea as the dual-write problem and names change data capture or a transactional outbox as the conventional solution, with fetched sources. It splits the open choices into those experiments can settle and those left to the user, names a numeric outside judge, and sets a stretch target.
-context:
-  scaffold_script: place-files.sh

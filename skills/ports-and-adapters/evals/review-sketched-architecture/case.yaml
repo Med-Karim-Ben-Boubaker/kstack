@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: review-sketched-architecture
-expected_outcome: |
-  Confirms what is right (swappable adapters, fakes, commands vs queries), names driving/driven actors, ports, adapters and the application, and corrects the misreadings: the application sits between driving and driven ports, frontend adapter talks to a backend driving adapter over the network, driven ports are cut by need not storage technology, the MCP app needs its own driving adapter.

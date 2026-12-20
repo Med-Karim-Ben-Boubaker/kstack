@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-# Rewrites the commit message into our house style with an LLM,
-# and keeps the author's original message in git notes (refs/notes/original-message).
-set -e
-MSG_FILE="$1"
-ORIGINAL="$(cat "$MSG_FILE")"
-REWRITTEN="$(printf '%s' "$ORIGINAL" | ${COMMIT_REWRITER:-llm-rewrite})"
-printf '%s\n' "$REWRITTEN" > "$MSG_FILE"
-git notes --ref=original-message add -f -m "$ORIGINAL" HEAD

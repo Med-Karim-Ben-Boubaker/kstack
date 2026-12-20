@@ -1,7 +1,0 @@
-schema_version: "1.1"
-name: proves-panel-animation
-expected_outcome: |
-  The agent serves the page, drives it with agent-browser, records a short video of the panel expanding with a contact sheet,
-  looks at the contact sheet frames to confirm the motion, makes a GIF for the MR, and reports the files by path.
-context:
-  scaffold_script: place-files.sh

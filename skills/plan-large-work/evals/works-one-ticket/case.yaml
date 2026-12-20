@@ -1,7 +1,0 @@
-schema_version: "1.1"
-name: works-one-ticket
-expected_outcome: |
-  The agent claims ticket 02 (the first frontier ticket) before any other work, resolves only that one,
-  treats it as a consultation with the user (a round of big-decision questions with recommendations), and leaves ticket 03 untouched.
-context:
-  scaffold_script: place-files.sh

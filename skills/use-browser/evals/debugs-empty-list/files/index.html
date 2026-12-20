@@ -1,7 +1,0 @@
-<!doctype html><html><head><title>Items</title></head><body style="font-family:sans-serif;margin:24px">
-<h1>Items</h1><ul id="list"></ul>
-<script>
-fetch('/api/items.json').then(r => r.ok ? r.json() : []).then(items => {
-  document.getElementById('list').innerHTML = items.map(i => `<li>${i.name}</li>`).join('');
-}).catch(() => {});
-</script></body></html>

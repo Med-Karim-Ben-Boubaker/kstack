@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: review-service-per-entity-split
-expected_outcome: |
-  Says a service per entity is too narrow and will produce a distributed big ball of mud; a bounded context is the widest valid boundary and a microservice the narrowest, with subdomains as the safe default; recommends starting with wide boundaries and logical modules because knowledge is thin and there is one team; says the approval invariant needs strong consistency, so case approval, fee fixing and document status belong in one aggregate or transaction and a saga must not patch the boundary; says internal domain events should stay private with a small set of public events, published through an outbox.

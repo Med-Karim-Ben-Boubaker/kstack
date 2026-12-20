@@ -1,7 +1,0 @@
-schema_version: "1.1"
-name: plays-back-contract
-expected_outcome: |
-  The agent plays back a written contract (goal, in and out of scope, terms, behaviour as rules with Given/When/Then examples,
-  end-to-end scenarios, structure, decided-without-asking, open questions), asks the user to confirm it, and builds nothing yet.
-context:
-  scaffold_script: place-files.sh

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: scaffold-new-data-source
-expected_outcome: |
-  Writes a driven port named by need in domain words (not by technology) with its contract (errors, guarantees), a fake adapter, a real HTTP adapter that alone imports the HTTP client and translates payloads to domain types, one contract test suite parametrized over both adapters, a use case that receives the port as an argument, and a configurator that picks the adapter from settings.

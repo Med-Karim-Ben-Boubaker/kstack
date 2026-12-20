@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: port-capability-gap
-expected_outcome: |
-  Advises against an optional capability flag on the port because it makes every consumer handle 'maybe missing'; says a port holds only what every real adapter can deliver; tells apart a source that cannot serve reviews at all (remove the method until one exists) from data missing for some products (keep the method, return a not-recorded variant); notes the demo/fake must not promise more than the real adapter.

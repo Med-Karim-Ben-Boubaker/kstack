@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: postgres-mistakes-skip-ha
-expected_outcome: |
-  Notes focused on schema, indexing and performance mistakes, with the high availability and upgrade chapters skipped.

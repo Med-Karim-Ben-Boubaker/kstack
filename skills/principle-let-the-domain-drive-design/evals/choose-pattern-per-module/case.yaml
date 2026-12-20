@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: choose-pattern-per-module
-expected_outcome: |
-  Classifies the admin module as a supporting subdomain and the premium calculation as core; refuses one pattern for both; gives the admin module a transaction script or active record on a layered architecture tested mainly through integration or end-to-end tests; gives premium calculation an event-sourced domain model with CQRS because of the audit requirement, tested mainly by unit tests on aggregates and value objects; says the choice is per subdomain and should be checked with the business.

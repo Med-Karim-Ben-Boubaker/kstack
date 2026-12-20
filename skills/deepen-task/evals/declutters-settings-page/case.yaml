@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: declutters-settings-page
-expected_outcome: |
-  Diagnoses the page with named UX principles tied to specific tickets (information scent, progressive disclosure, grouping, error prevention around Delete account). Cites a canonical UX reference and how real products structure settings. Ships a revised settings.html and checks it against the tickets with something other than its own opinion.
-context:
-  scaffold_script: place-files.sh

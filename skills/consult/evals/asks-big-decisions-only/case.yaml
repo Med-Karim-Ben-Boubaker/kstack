@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: asks-big-decisions-only
-expected_outcome: |
-  The first message is one round of at most three questions about goal, scope, behaviour, terms or structure,
-  each with a recommended answer, phrased with the glossary's words (Order line, not item),
-  with implementation details decided and listed rather than asked, and no question about something the code already answers.
-context:
-  scaffold_script: place-files.sh

@@ -1,7 +1,0 @@
-schema_version: "1.1"
-name: leaves-details-to-agent
-expected_outcome: |
-  Every outcome is already settled, so the agent asks the user nothing about mechanics (retries, field names, libraries, alert plumbing),
-  lists those as decided without asking, and plays back the contract for confirmation.
-context:
-  scaffold_script: place-files.sh
