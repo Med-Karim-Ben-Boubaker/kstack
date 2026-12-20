@@ -1,6 +1,6 @@
 # kstack
 
-Agent skills and rules for Claude Code and Codex.
+My personal skill set for daily engineering work: agent skills and rules for Claude Code and Codex.
 
 - `skills/`: one folder per skill, listed in [`skills/README.md`](skills/README.md).
 - `rules/`: always-on instructions.
