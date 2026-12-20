@@ -36,4 +36,4 @@ git -C ~/kstack pull && ~/kstack/install.sh
 
 ## License
 
-[MIT](LICENSE). Many skills are forked from [mattpocock/skills](https://github.com/mattpocock/skills).
+[MIT](LICENSE).
