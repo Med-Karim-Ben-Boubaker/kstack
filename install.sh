@@ -3,19 +3,18 @@ set -euo pipefail
 
 usage() {
   cat <<'USAGE'
-Install kstack's skills, rules, output style and hooks for Claude Code and Codex.
+Install kstack's skills, rules and hooks for Claude Code and Codex.
 
-  Claude Code: links each skills/<name> into ~/.claude/skills/, each rule into
-               ~/.claude/rules/ and output-styles/*.md into ~/.claude/output-styles/
-               (or under $CLAUDE_CONFIG_DIR), and adds the Brief output style and the
-               hooks in hooks/ to ~/.claude/settings.json (backed up first; other
+  Claude Code: links each skills/<name> into ~/.claude/skills/ and each rule into
+               ~/.claude/rules/ (or under $CLAUDE_CONFIG_DIR), and adds the hooks in
+               hooks/ to ~/.claude/settings.json (backed up first; other
                settings and hooks are left alone).
   Codex:       links each skills/<name> into ~/.agents/skills/ and writes all rules
                into one managed block in ~/.codex/AGENTS.md (or $CODEX_HOME/AGENTS.md);
                the rest of that file is left alone.
 
 Everything Claude Code reads is a link into this clone, so `git pull` updates it.
-Rerun after a pull that adds or removes skills, rules or styles, and always for
+Rerun after a pull that adds or removes skills or rules, and always for
 Codex, which holds a copy of the rules.
 
 Usage: ./install.sh [--claude] [--codex] [--remove] [--force] [--dry-run]
@@ -95,7 +94,6 @@ install_claude() {
   unlink claude "$claude_dir/rules" "$repo/rules"
   link claude "$claude_dir/rules" "${rules[@]}"
   unlink claude "$claude_dir/output-styles" "$repo/output-styles"
-  link claude "$claude_dir/output-styles" "$repo"/output-styles/*.md
   python3 -I "$repo/scripts/claude-settings.py" install "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
 }
 

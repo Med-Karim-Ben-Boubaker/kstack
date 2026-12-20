@@ -12,7 +12,7 @@ When you rename a skill, update every place that calls it: `/name` commands, lin
 
 ## Checks
 
-Run `python3 scripts/check-skills.py` before you finish. It fails on a broken frontmatter, a reference to a skill that doesn't exist, a broken relative link, or a description over budget. `scripts/git-hooks/pre-commit` runs it on every commit once `git config core.hooksPath scripts/git-hooks` is set, and CI runs it on every push.
+Run `python3 scripts/check-skills.py` before you finish. It fails on a broken frontmatter, a reference to a skill that doesn't exist, a broken relative link, or a description over budget. `scripts/git-hooks/pre-commit` runs it on every commit once `git config core.hooksPath scripts/git-hooks` is set.
 
 ## Restructuring
 

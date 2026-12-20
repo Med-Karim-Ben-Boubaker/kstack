@@ -12,9 +12,8 @@ OTHER = {"hooks": [{"type": "command", "command": "orca-hook"}]}
 
 
 class ApplyTest(unittest.TestCase):
-    def test_install_adds_style_and_three_hooks(self):
+    def test_install_adds_three_hooks(self):
         out = cs.apply({}, REPO, True)
-        self.assertEqual(out["outputStyle"], "Brief")
         self.assertEqual(sorted(out["hooks"]), ["PostToolUse", "PreToolUse", "UserPromptSubmit"])
 
     def test_install_twice_changes_nothing(self):
@@ -29,13 +28,17 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual(out["hooks"]["Stop"], [OTHER])
 
     def test_remove_restores_original(self):
-        start = {"outputStyle": "Concise", "hooks": {"UserPromptSubmit": [OTHER]}}
+        start = {"hooks": {"UserPromptSubmit": [OTHER]}}
         installed = cs.apply(start, REPO, True)
         removed = cs.apply(installed, REPO, False)
         self.assertEqual(removed, {"hooks": {"UserPromptSubmit": [OTHER]}})
 
-    def test_remove_keeps_a_style_the_user_chose(self):
-        self.assertEqual(cs.apply({"outputStyle": "Explanatory"}, REPO, False), {"outputStyle": "Explanatory"})
+    def test_install_drops_the_old_brief_style(self):
+        self.assertNotIn("outputStyle", cs.apply({"outputStyle": "Brief"}, REPO, True))
+
+    def test_style_the_user_chose_is_kept(self):
+        for install in (True, False):
+            self.assertEqual(cs.apply({"outputStyle": "Explanatory"}, REPO, install)["outputStyle"], "Explanatory")
 
 
 if __name__ == "__main__":

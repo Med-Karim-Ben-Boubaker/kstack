@@ -10,8 +10,7 @@ skills/<name>/          one folder per skill, directly under skills/
   agents/openai.yaml    Codex display name and invocation policy
   *.md                  reference files the skill loads when needed
 rules/*.md              always-on instructions
-output-styles/          Claude Code output styles (Brief)
-hooks/                  Claude Code hooks the Brief style relies on
+hooks/                  Claude Code hooks: reply-shape reminder, HTML page budget
 install.sh              links all of the above into Claude Code and Codex
 ```
 
@@ -33,16 +32,16 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 ~/kstack/install.sh
 ```
 
-The script links every skill, rule and output style into the clone, so the tools read the files in it:
+The script links every skill and rule into the clone, so the tools read the files in it:
 
 | Tool | Skills | Rules | Also |
 |---|---|---|---|
-| Claude Code | `~/.claude/skills/<name>` | `~/.claude/rules/<rule>.md` | the `Brief` output style in `~/.claude/output-styles/`, and three hooks from [`hooks/`](hooks) added to `~/.claude/settings.json` |
-| Codex | `~/.agents/skills/<name>` | one managed block in `~/.codex/AGENTS.md` | nothing: Codex has no output styles or hooks |
+| Claude Code | `~/.claude/skills/<name>` | `~/.claude/rules/<rule>.md` | three hooks from [`hooks/`](hooks) added to `~/.claude/settings.json` |
+| Codex | `~/.agents/skills/<name>` | one managed block in `~/.codex/AGENTS.md` | nothing: Codex has no hooks |
 
-The hooks are a per-prompt reminder of the reply shape and a checker that holds HTML artifacts to a page budget. The script backs up `settings.json` first, sets `outputStyle`, and leaves other settings and hooks alone. How much the Brief style helps: [the evals](output-styles/evals/results/iteration-2/benchmark.md). Codex's own `~/.codex/rules/*.rules` files are command-approval policies, not instructions, and the script doesn't touch them.
+The hooks are a per-prompt reminder of the reply shape and a checker that holds HTML artifacts to a page budget. The script backs up `settings.json` first and leaves other settings and hooks alone. Codex's own `~/.codex/rules/*.rules` files are command-approval policies, not instructions, and the script doesn't touch them.
 
-Run `--dry-run` first and show the user what would change. The script skips any skill, rule or style whose name is already taken by something that isn't one of its links. Report those to the user, and use `--force` only if they agree to replace them. `--claude` or `--codex` limits the run to one tool, and `--remove` uninstalls. Skills are called by their plain names, `/tdd` or `/write-pr`, with no prefix. Start a new session to load them.
+Run `--dry-run` first and show the user what would change. The script skips any skill or rule whose name is already taken by something that isn't one of its links. Report those to the user, and use `--force` only if they agree to replace them. `--claude` or `--codex` limits the run to one tool, and `--remove` uninstalls. Skills are called by their plain names, `/tdd` or `/write-pr`, with no prefix. Start a new session to load them.
 
 ## Browser tools (optional)
 

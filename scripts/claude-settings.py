@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add or remove this repo's Claude Code hooks and output style in settings.json.
+"""Add or remove this repo's Claude Code hooks in settings.json.
 
 Usage: claude-settings.py install|remove <settings.json> <repo> [--dry-run]
 
@@ -13,7 +13,7 @@ import shutil
 import sys
 import time
 
-STYLE = "Brief"
+OLD_STYLE = "Brief"  # output style this repo used to ship; removed from settings so none points at it
 
 
 def hooks(repo):
@@ -43,9 +43,7 @@ def apply(settings, repo, install):
             all_hooks.pop(event, None)
     if not all_hooks:
         out.pop("hooks")
-    if install:
-        out["outputStyle"] = STYLE
-    elif out.get("outputStyle") == STYLE:
+    if out.get("outputStyle") == OLD_STYLE:
         out.pop("outputStyle")
     return out
 
@@ -61,7 +59,7 @@ def main():
         print(f"claude: up to date  {path}")
         return
     if dry:
-        print(f"would update {path}: outputStyle and the hooks under {repo}/hooks/")
+        print(f"would update {path}: the hooks under {repo}/hooks/")
         return
     if os.path.exists(path):
         shutil.copy2(path, f"{path}.bak-{time.strftime('%Y%m%d-%H%M%S')}")
