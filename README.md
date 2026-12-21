@@ -14,7 +14,7 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 ~/kstack/install.sh
 ```
 
-The script links the skills and rules into `~/.claude/` and `~/.agents/skills/`, writes the rules into `~/.codex/AGENTS.md`, and adds the hooks to `~/.claude/settings.json` (backed up first). It skips any name already taken; `--force` replaces it. `--claude` or `--codex` installs for one tool, and `--remove` uninstalls.
+The script copies the skills into `~/.claude/skills/` and `~/.agents/skills/` (deleting its copies from the last run first), links the rules into `~/.claude/rules/`, writes the rules into `~/.codex/AGENTS.md`, and adds the hooks to `~/.claude/settings.json` (backed up first). It skips any name already taken; `--force` replaces it. `--claude` or `--codex` installs for one tool, and `--remove` uninstalls.
 
 Start a new session, then call skills by name: `/tdd`, `/write-pr`.
 

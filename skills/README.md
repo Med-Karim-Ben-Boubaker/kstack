@@ -10,14 +10,12 @@ Skills I use daily for code work.
 
 Called by name, by you, an agent, a worker or another skill.
 
-- **[pick-skill](./pick-skill/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
 - **[set-up-repo](./set-up-repo/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, issue labels, checks and test policy, domain doc layout, run recipe and sandbox). Run once per repo.
 - **[write-spec](./write-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
 - **[implement](./implement/SKILL.md)**: Build a ticket in its own worktree, through the ticket states: built against the scenarios you approved in its brief (`/tdd`'s loop for a bug), hardened by signal with `/break-change` and `/review-code`, proven with `/prove-change`, then a merge request that waits for your approval. Given a spec, it makes a feature branch, builds each child ticket in its own worker and auto-merges it there; you approve one merge into the default branch.
 - **[write-walkthrough](./write-walkthrough/SKILL.md)**: Guide you through running the software yourself to see a fix or a new feature working: a few numbered steps in the chat, each a command to copy or a click to make, with what you should see.
 - **[plan-large-work](./plan-large-work/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[diagram-code](./diagram-code/SKILL.md)**: Turn code into technical diagrams (architecture, data flow, sequence, state, ER, and more) as a self-contained HTML page in Eraser's style, every box linked back to its source line.
-- **[run-retro](./run-retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 ### References and steps
 
@@ -46,7 +44,6 @@ General workflow tools, not code-specific.
 Called by name, by you, an agent, a worker or another skill.
 
 - **[hand-off](./hand-off/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
-- **[write-questionnaire](./write-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can (filled in async, or together over a meeting).
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent first reminds you where the session stands (what you've been doing, the task, where you've got to), then re-pitches it straight to the point, in plain English, using your `GLOSSARY.md` vocabulary.
 - **[deepen-task](./deepen-task/SKILL.md)**: Do a task the way the best professional in its field would: classify the problem in the field's own terms, find the canonical reference and how strong teams solved it, name the raw material, instruments and outside judge, rewrite the task to ask for them, then carry it out until the judge has run, or stop at the prompt.
 - **[catch-me-up](./catch-me-up/SKILL.md)**: Coming back to a thread you forgot about: checks whether the work is still needed, then a 15-second recap (what this is, where it's at, what's left) and one next step, Drop or Continue. Changes nothing until you pick.
@@ -84,4 +81,4 @@ Rules of judgement the agent applies while it works, one question each. The core
 | [`let-models-judge`](principle-let-models-judge/SKILL.md) | Which part needs a model's judgement, which needs a code check, how is a wrong answer fixed, and when does an eval run? |
 | [`write-production-react`](principle-write-production-react/SKILL.md) | Who owns each piece of state, can a late answer or a second copy show wrong data, and does each region load and fail on its own? |
 
-Covered by other skills, so no principle: deep modules and seams (`codebase-design`), design patterns (`design-patterns`), writing tests through interfaces (`tdd`), attacking finished work (`break-change`), the project's vocabulary and ADRs (`model-domain`), the debugging loop (`diagnose-bug`), turning recurring corrections into checks (`run-retro`). Trade-offs are named where decisions are made: in `grilling`'s recommendations and in ADRs.
+Covered by other skills, so no principle: deep modules and seams (`codebase-design`), design patterns (`design-patterns`), writing tests through interfaces (`tdd`), attacking finished work (`break-change`), the project's vocabulary and ADRs (`model-domain`), and the debugging loop (`diagnose-bug`). Trade-offs are named where decisions are made: in `grilling`'s recommendations and in ADRs.

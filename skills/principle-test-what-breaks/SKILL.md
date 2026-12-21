@@ -53,7 +53,7 @@ The pipeline's triggers, which `set-up-repo` writes under `### Checks` and CI ru
 ## Learn: every escaped defect becomes a test
 
 - **An escaped defect** (a bug a real run, a user or a manual check found) gets a root cause, a test for its whole class, and the stage above that should have caught it (`diagnose-bug`).
-- **Count escaped defects by category** (limit, bad input, dependency fault, timing, config, logic). The largest category names the stage to strengthen (`run-retro`).
+- **Count escaped defects by category** (limit, bad input, dependency fault, timing, config, logic). The largest category names the stage to strengthen.
 - **Measure coverage per area, never as one total**: 80% overall can hide a module at 0%. **Mutation testing** shows whether the tests catch a change. A metric made into a target gets gamed.
 
 ## What the change earns

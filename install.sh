@@ -5,23 +5,22 @@ usage() {
   cat <<'USAGE'
 Install kstack's skills, rules and hooks for Claude Code and Codex.
 
-  Claude Code: links each skills/<name> into ~/.claude/skills/ and each rule into
+  Claude Code: copies each skills/<name> into ~/.claude/skills/, links each rule into
                ~/.claude/rules/ (or under $CLAUDE_CONFIG_DIR), and adds the hooks in
                hooks/ to ~/.claude/settings.json (backed up first; other
                settings and hooks are left alone).
-  Codex:       links each skills/<name> into ~/.agents/skills/ and writes all rules
+  Codex:       copies each skills/<name> into ~/.agents/skills/ and writes all rules
                into one managed block in ~/.codex/AGENTS.md (or $CODEX_HOME/AGENTS.md);
                the rest of that file is left alone.
 
-Everything Claude Code reads is a link into this clone, so `git pull` updates it.
-Rerun after a pull that adds or removes skills or rules, and always for
-Codex, which holds a copy of the rules.
+Each run deletes the skills it copied last time, then copies the current ones,
+so rerun after every skill change. Rules stay links into this clone.
 
 Usage: ./install.sh [--claude] [--codex] [--remove] [--force] [--dry-run]
 
   --claude    only Claude Code
   --codex     only Codex
-  --remove    uninstall: remove the links, our hooks and the managed block
+  --remove    uninstall: remove our skill copies, links, hooks and the managed block
   --force     replace a file or folder in the target that is not one of our links
   --dry-run   print what would change, change nothing
 USAGE
@@ -33,6 +32,7 @@ codex_agents="${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
 agents_skills="$HOME/.agents/skills"
 begin_marker="<!-- kstack rules: begin (managed by install.sh; edits inside are overwritten) -->"
 end_marker="<!-- kstack rules: end -->"
+copy_marker=".kstack"  # file inside each copied skill folder: marks it as ours to delete
 
 do_claude=0 do_codex=0 remove=0 force=0 dry_run=0
 for arg in "$@"; do
@@ -88,9 +88,42 @@ unlink() {
   done
 }
 
+# remove_copies <tool> <dest dir>: delete every skill folder a previous run copied there.
+remove_copies() {
+  local tool=$1 dest=$2 target
+  for target in "$dest"/*; do
+    [[ -d "$target" && ! -L "$target" && -f "$target/$copy_marker" ]] || continue
+    run rm -rf "$target"
+    echo "$tool: removed     $target"
+  done
+}
+
+# copy <tool> <dest dir> <source>...: copy each skill folder into dest, skipping names that aren't ours.
+copy() {
+  local tool=$1 dest=$2 src target; shift 2
+  run mkdir -p "$dest"
+  for src in "$@"; do
+    target="$dest/$(basename "$src")"
+    if [[ -e "$target" || -L "$target" ]] && [[ ! -f "$target/$copy_marker" && "$(readlink -m "$target")" != "$repo/skills/"* ]] && (( !force )); then
+      echo "$tool: skipped     $target exists and is not ours (rerun with --force to replace)"
+      continue
+    fi
+    run rm -rf "$target"
+    run cp -R "$src" "$target"
+    run touch "$target/$copy_marker"
+    echo "$tool: copied      $target"
+  done
+}
+
+# install_skills <tool> <dest dir>: drop old skill links and copies, then copy the current skills.
+install_skills() {
+  unlink "$1" "$2" "$repo/skills" all
+  remove_copies "$1" "$2"
+  copy "$1" "$2" "${skills[@]}"
+}
+
 install_claude() {
-  unlink claude "$claude_dir/skills" "$repo/skills"
-  link claude "$claude_dir/skills" "${skills[@]}"
+  install_skills claude "$claude_dir/skills"
   unlink claude "$claude_dir/rules" "$repo/rules"
   link claude "$claude_dir/rules" "${rules[@]}"
   unlink claude "$claude_dir/output-styles" "$repo/output-styles"
@@ -99,6 +132,7 @@ install_claude() {
 
 remove_claude() {
   unlink claude "$claude_dir/skills" "$repo/skills" all
+  remove_copies claude "$claude_dir/skills"
   unlink claude "$claude_dir/rules" "$repo/rules" all
   unlink claude "$claude_dir/output-styles" "$repo/output-styles" all
   python3 -I "$repo/scripts/claude-settings.py" remove "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
@@ -140,10 +174,10 @@ fi
 if (( do_codex )); then
   if (( remove )); then
     unlink "codex " "$agents_skills" "$repo/skills" all
+    remove_copies "codex " "$agents_skills"
     write_codex_rules 0
   else
-    unlink "codex " "$agents_skills" "$repo/skills"
-    link "codex " "$agents_skills" "${skills[@]}"
+    install_skills "codex " "$agents_skills"
     write_codex_rules 1
   fi
 fi

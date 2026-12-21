@@ -16,4 +16,4 @@ Run `python3 scripts/check-skills.py` before you finish. It fails on a broken fr
 
 ## Restructuring
 
-Before adding, merging or deleting a skill, a principle or a rule, measure usage with `python3 skills/run-retro/skill-usage.py`.
+Before adding, merging or deleting a skill, a principle or a rule, measure usage with `python3 scripts/skill-usage.py`.

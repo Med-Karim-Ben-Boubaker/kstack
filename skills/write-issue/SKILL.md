@@ -59,7 +59,7 @@ Each later stage **appends** sections to the description and never rewrites earl
 | Moving to | Append |
 |---|---|
 | `parked` | `## Parked`: why not now, and what would make it a priority |
-| `needs-input` | A **comment**, not the description: who it waits on, the stage to return to, what is settled so far, and specific questions. If it waits on someone other than the reporter, offer the user `/write-questionnaire` and link its file |
+| `needs-input` | A **comment**, not the description: who it waits on, the stage to return to, what is settled so far, and specific questions |
 | `ready`, bug | `## Diagnosis`: the root cause, where it first goes wrong, and the check that goes red without the fix. Then `## Brief` |
 | `ready`, feature | `## Plan`: the chosen approach, or a link to the spec. Then `## Brief`, with its scenarios table |
 | `ready`, chore | `## Brief` |
