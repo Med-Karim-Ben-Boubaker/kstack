@@ -14,7 +14,7 @@ Invoke the agent-skills:incremental-implementation skill alongside agent-skills:
 
 ## Default: one task
 
-Take the Task, or the Feature's next one with no open blocker. If it isn't Ready, say what is missing and stop. Claim it and get on its branch, as ticket-tracking says. Then:
+Take the Task, or the Feature's next one with no open blocker. If it isn't Ready, say what is missing and stop. Claim it and get on its branch in its own worktree, as ticket-tracking says. Then:
 
 1. Read the task's acceptance criteria. For a bug, also invoke agent-skills:debugging-and-error-recovery; for an optimization, agent-skills:performance-optimization
 2. Load relevant context (existing code, patterns, types), and read the coding standards `AGENTS.md` points to: the code must follow their principles and design patterns
@@ -32,11 +32,11 @@ Take the Task, or the Feature's next one with no open blocker. If it isn't Ready
 Use this once a spec exists and you want to collapse plan + build into one run. It removes the manual stepping between tasks — **not** the verification. Every task still earns a passing test and its own commit.
 
 1. **Require a spec.** The Feature ticket must have a spec the user approved. If it has none, stop and tell the user to run `/spec` first — do not invent requirements.
-2. **Establish a clean baseline.** Run `git status --porcelain`. If there are uncommitted changes, stop and ask the user to commit, stash, or confirm how to handle them. Autonomous per-task commits must not absorb unrelated local work, or the clean-rollback guarantee breaks.
+2. **Establish a clean baseline.** Get on the Feature's branch in its own worktree and run `git status --porcelain` there. If there are uncommitted changes, stop and ask the user to commit, stash, or confirm how to handle them. Autonomous per-task commits must not absorb unrelated local work, or the clean-rollback guarantee breaks.
 3. **Plan if needed.** If the ticket has no `## Plan`, invoke agent-skills:planning-and-task-breakdown to generate one.
 4. **Single checkpoint.** If the Feature is Ready, the user approved its plan in `/plan`: go on. Otherwise present the full plan and wait for an unambiguous affirmative (e.g. "approve", "go", "yes"). Treat hedged responses ("looks reasonable", "I guess") as **not** approved. Then save the plan and create the Tasks. This is the only human gate — after approval, run autonomously.
-5. **Execute every task in dependency order.** Use each task's declared dependencies; if they aren't explicit, execute in the order the plan lists them. For each task, run the full default loop above (RED → GREEN → regression → build → commit → mark complete). Stage only the files that task touched — never `git add -A` blindly — and make one commit per task so any point is a clean rollback.
-6. **Stop and ask the user** (do not push through) when:
+5. **Execute every task in dependency order,** each in a subagent with its own worktree, as ticket-tracking says; independent tasks run in parallel. Use each task's declared dependencies; if they aren't explicit, execute in the order the plan lists them. For each task, the subagent runs steps 1 to 7 of the default loop above (RED → GREEN → regression → build → commit); you merge it and close its ticket. Stage only the files that task touched — never `git add -A` blindly — and make one commit per task so any point is a clean rollback.
+6. **Stop and ask the user** (do not push through; let running tasks finish, start no new one) when:
    - a test can't be made to pass or the build breaks without an obvious fix → follow agent-skills:debugging-and-error-recovery
    - the spec is ambiguous, or a task needs a decision the spec doesn't cover
    - a task is high-risk or irreversible — auth/permission changes, destructive data migrations, payments, deletions, deploys, anything touching secrets, **or anything you can't undo with `git revert`** → follow agent-skills:doubt-driven-development and get explicit sign-off before continuing

@@ -112,12 +112,40 @@ that already stand in the repo's docs are not repeated: write only what this fea
 
 1. **Check** that it is Ready. If not, say what is missing and stop.
 2. **Claim** it by assigning it. Skip a Task that has an assignee or an open blocker.
-3. **Branch:** one branch for a Feature and all its Tasks, one for a Task on its own. Use the repo's naming, or `feature/<number>-<slug>` and `task/<number>-<slug>`.
+3. **Get on its branch, in its own worktree**, as described below. One branch for a Feature, one for a Task on its own. Use the repo's naming, or `feature/<number>-<slug>` and `task/<number>-<slug>`.
 4. **Commit** with `Refs #<task>` in the message.
 5. **Finish a Feature's Task** by closing it, with a comment that names the commit and how it was verified.
-6. **Open the merge request** when a standalone Task is done, or when the Feature's last Task is closed. It says what changed and how it was verified, and has `Closes #<number>`, which closes the ticket on merge. The user merges it.
+6. **Open the merge request** when a standalone Task is done, or when the Feature's last Task is closed. It says what changed and how it was verified, and has `Closes #<number>`, which closes the ticket on merge. The user merges it. Fixes after a review go into the same worktree.
 
 Anything else you notice on the way becomes a new ticket; the current one does not grow. If a Task turns out to be big, stop and ask whether to make it a Feature.
+
+### Use a Worktree per Ticket
+
+A ticket is never built in the main checkout: another session or the user may be working there.
+
+- **Where:** `.worktrees/<repo>-<number>`, next to the main checkout. If the ticket already has a worktree, or your environment started you in one for this ticket, use that.
+- **Start** from the latest default branch:
+
+  ```bash
+  main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+  git -C "$main" fetch origin
+  git -C "$main" worktree add --no-track "$main/../.worktrees/$(basename "$main")-<number>" -b <branch> origin/<default branch>
+  ```
+
+  Then run the repo's install command in it. Files that git ignores, such as `.env`, are not there: load them from the main checkout, and never commit them.
+- **Clean up** when you start a ticket or list the tickets, since the user merges outside your session. Remove a worktree and its local branch only if the tracker says its merge request is merged, the branch has no commit after that merge request's last one, and `git status` in it is empty. Then run `git worktree remove <path>` and `git branch -D <branch>`; `-d` refuses a squashed branch. Leave every other one alone, and never force the removal of a worktree.
+
+### Build a Feature with Subagents
+
+`/build auto` gives each Task to a subagent. The main agent claims the Feature, holds its worktree, and is the only one that merges into it or changes a ticket.
+
+1. **Start** every Ready Task without an open blocker, in parallel. Hold one back if it would edit the same files as a running one, or needs the same port, database or other shared state.
+2. **Give each its own worktree and branch.** The main agent claims the Task and creates `.worktrees/<repo>-<task number>` with the branch `task/<task number>-<slug>`, starting from the Feature's branch. Two subagents never share a worktree.
+3. **Brief it** with the Task and Feature numbers, the worktree's path, and the skills to follow. It changes files only in that worktree, commits there, starts no subagents, and does not push, merge or touch a ticket. It returns its commits and how it verified them. When the ticket leaves something open, it returns the question instead of a guess.
+4. **Merge finished Tasks one at a time.** Read the diff, rebase the Task's branch on the Feature's branch, run the full check there, then `git merge --ff-only` it in the Feature's worktree. Resolve a conflict if both sides can be kept; otherwise ask the user.
+5. **Close the Task,** remove its worktree and, from the Feature's worktree, its branch with `git branch -d`. Tell the user in one line (`3 of 5 Tasks merged`), and start the Tasks it unblocked.
+
+If you have no subagents, build the Tasks one after another in the Feature's worktree. A subagent that only reads, such as a reviewer, needs no worktree. When you stop early, unassign each unfinished Task and comment where it stands; its worktree stays for the next run.
 
 ## Common Rationalizations
 
@@ -127,6 +155,7 @@ Anything else you notice on the way becomes a new ticket; the current one does n
 | "It's a tiny fix, I'll skip the ticket" | Saving one takes a minute, and it is where the reason for the change can be found later. |
 | "The conclusion is in the chat" | The next session can't see the chat. |
 | "It's nearly Ready, I'll start and ask later" | An open question becomes a guess in the code. Settle it first. |
+| "It's a small change, I'll use the main checkout" | Someone else's work is in it. A worktree takes seconds. |
 | "I'll fix this other thing while I'm here" | It makes the change harder to review. Save it as a ticket. |
 
 ## Red Flags
@@ -137,10 +166,13 @@ Anything else you notice on the way becomes a new ticket; the current one does n
 - Conclusions left in comments, or a transcript pasted into the description
 - Building from an Open ticket
 - A merge request that closes no ticket
+- A branch switched or a file changed in the main checkout
+- Two subagents in one worktree
 
 ## Verification
 
 - [ ] Every ticket touched has one type and one status, and both are true
 - [ ] Everything the user confirmed is in a ticket's description
 - [ ] Each finished Task is closed and names its commit, or its merge request closes it
+- [ ] The main checkout is as it was before
 - [ ] No planning file was written to the repo
