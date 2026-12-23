@@ -45,7 +45,7 @@ A ticket is **Ready** when it has no open question and:
 - **Feature:** the user approved the spec and the plan, and its Tasks exist.
 - **Idea:** never. It becomes a Feature or a Task first.
 
-The repo's `AGENTS.md` or `CLAUDE.md` maps these to its labels. Without a mapping, use the labels `idea`, `feature`, `task`, `ready` and `parked`; Open has no label. Commands are in the repo's `docs/agents/issue-tracker.md` when it exists, otherwise in `references/trackers.md`. The repo's own rules about labels, branches and merging win over this skill. If the repo has no issue tracker, stop and tell the user.
+The repo's `AGENTS.md` or `CLAUDE.md` maps these to its labels. Without a mapping, use the labels `idea`, `feature`, `task`, `ready` and `parked`; Open has no label. Commands are in `references/trackers.md`. The repo's own rules about labels, branches and merging win over this skill. If the repo has no issue tracker, stop and suggest `setup-repo`.
 
 ## The Process
 
