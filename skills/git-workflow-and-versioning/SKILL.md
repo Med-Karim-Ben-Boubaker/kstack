@@ -146,7 +146,7 @@ refactor/<short-description>  → refactor/auth-module
 
 ## Working with Worktrees
 
-For parallel AI agent work, use git worktrees to run multiple branches simultaneously:
+For parallel AI agent work, use git worktrees to run multiple branches simultaneously. For a ticket, `ticket-tracking` says where its worktree goes and when to remove it; the commands are the same:
 
 ```bash
 # Create worktrees on new feature branches

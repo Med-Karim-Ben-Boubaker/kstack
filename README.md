@@ -23,6 +23,8 @@ Small work skips the first two: `/ticket` → `/build` → `/review` → you mer
 
 `/review` runs for every merge request, `/ship` once per release.
 
+Every ticket is built in its own worktree, `.worktrees/<repo>-<ticket>` next to your checkout, which stays untouched. `/build auto` gives each Task to a subagent with its own worktree and merges them all into the Feature's branch.
+
 These are for special cases:
 
 | Command | Use it when |
