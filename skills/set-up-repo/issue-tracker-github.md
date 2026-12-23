@@ -96,7 +96,7 @@ Read it as in **Read an issue** above.
 
 Used by `/plan-large-work`. The **map** is a single issue with **child** issues as tickets.
 
-- **Map**: a single issue labelled `plan:map`, holding the body laid out in `plan-large-work`'s MAP.md. `gh issue create --label plan:map`.
+- **Map**: a single issue labelled `plan:map`, holding the body laid out in `plan-large-work`'s map.md. `gh issue create --label plan:map`.
 - **Child ticket**: a sub-issue of the map (see **Children and dependencies**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `plan:<type>` (`research`/`prototype`/`consultation`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (see **Children and dependencies**, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.

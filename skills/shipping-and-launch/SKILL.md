@@ -17,6 +17,8 @@ Ship with confidence. The goal is not just to deploy — it's to deploy safely, 
 - Opening a beta or early access program
 - Any deployment that carries risk (all of them)
 
+In a repo with an issue tracker, the launch goes through a merge request: write it with the `write-pr` skill and put the rollback plan in it. The user merges it into the default branch.
+
 ## The Pre-Launch Checklist
 
 ### Code Quality

@@ -1,9 +1,10 @@
 ---
 description: Start spec-driven development — write a structured specification before writing code
-disable-model-invocation: true
 ---
 
-Invoke the agent-skills:spec-driven-development skill.
+Invoke the spec-driven-development skill.
+
+**Repo with an issue tracker** (`docs/agents/issue-tracker.md` exists): the spec is a feature ticket, as the skill's `references/shared/tickets.md` says. Wherever this command says `SPEC.md`, read that ticket: a request to change shipped behaviour is a new ticket that links the old one. File it without the `ready` stage, give the user the link, and set `ready` when they approve.
 
 First check whether SPEC.md already exists in the project root — that decides which flow applies.
 

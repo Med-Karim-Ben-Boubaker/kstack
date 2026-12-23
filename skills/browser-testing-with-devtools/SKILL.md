@@ -19,6 +19,8 @@ Use Chrome DevTools MCP to give your agent eyes into the browser. This bridges t
 - Verifying that a fix actually works in the browser
 - Automated UI testing through the agent
 
+**Without the chrome-devtools MCP server:** do the same checks with the tool the `use-browser` skill names.
+
 **When NOT to use:** Backend-only changes, CLI tools, or code that doesn't run in a browser.
 
 ## Setting Up Chrome DevTools MCP

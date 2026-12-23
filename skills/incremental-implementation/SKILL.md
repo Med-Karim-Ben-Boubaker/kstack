@@ -41,6 +41,8 @@ For each slice:
 4. **Commit** -- save your progress with a descriptive message (see `git-workflow-and-versioning` for atomic commit guidance)
 5. **Move to the next slice** — carry forward, don't restart
 
+When the task is a ticket, claim it before the first slice and close it after the last one. `references/shared/tickets.md` names the branch, the worktree and who merges.
+
 ## Slicing Strategies
 
 ### Vertical Slices (Preferred)
@@ -243,6 +245,7 @@ After completing all increments for a task:
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
 - [ ] No uncommitted changes remain
+- [ ] The task's ticket is closed and names its commit, when the repo has a tracker
 
 ## See Also
 

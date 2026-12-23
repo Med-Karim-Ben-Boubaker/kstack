@@ -50,7 +50,7 @@ Size a ticket to fit one session with room to spare. Its type is its `plan:<type
 ```markdown
 ## Destination
 
-A spec for moving invoice generation out of the web app into a background service, ready for `/write-spec`.
+A spec for moving invoice generation out of the web app into a background service, ready for `/spec`.
 
 ## Notes
 

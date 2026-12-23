@@ -97,7 +97,7 @@ Run `glab issue view <number> --comments`.
 
 Used by `/plan-large-work`. The **map** is a single issue with **child** issues as tickets.
 
-- **Map**: a single issue labelled `plan:map`, holding the body laid out in `plan-large-work`'s MAP.md. `glab issue create --label plan:map`. (On GitLab tiers with native epics, an epic may hold the map instead; a labelled issue works everywhere.)
+- **Map**: a single issue labelled `plan:map`, holding the body laid out in `plan-large-work`'s map.md. `glab issue create --label plan:map`. (On GitLab tiers with native epics, an epic may hold the map instead; a labelled issue works everywhere.)
 - **Child ticket**: a child task of the map (see **Children and dependencies**), labelled `plan:<type>` (`research`/`prototype`/`consultation`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: see **Block** under **Children and dependencies**. A ticket is unblocked when every blocker is closed.
 - **Frontier query**: list the map's children (see **List the children**), keep the open ones carrying a `plan:<type>` label, and drop any with an open blocker or an assignee; first in map order wins.

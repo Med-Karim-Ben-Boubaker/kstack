@@ -3,11 +3,11 @@ name: plan-large-work
 description: "Plans work too big or too foggy for one agent session as a map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, ambiguous, multi-session work or map its open decisions."
 ---
 
-The work is charted as a **map**: one issue that names the **destination**, with **decision tickets** as its children. A ticket is a question whose answer is a decision, not a piece of the build. Read [MAP.md](MAP.md) for the bodies, an example and the tracker mechanics before you create or edit one.
+The work is charted as a **map**: one issue that names the **destination**, with **decision tickets** as its children. A ticket is a question whose answer is a decision, not a piece of the build. Read [map.md](map.md) for the bodies, an example and the tracker mechanics before you create or edit one.
 
 ## Chart the map
 
-1. **Name the destination** with `grilling`: a spec to hand off, a decision to lock, or a change made in place. It fixes the scope.
+1. **Name the destination** with the `interview-me` skill: a spec to hand off, a decision to lock, or a change made in place. It fixes the scope.
 2. **Find the open decisions,** breadth first. When the way is already clear and fits one session, say so: it needs no map.
 3. **Create the map** (label `plan:map`), then a child ticket for each question you can state precisely, with its `plan:<type>` label. Link what blocks what in a second pass, once the issues have numbers. A question you can't phrase yet goes under **Not yet specified**; work past the destination goes under **Out of scope**.
 4. **Start the research tickets** in parallel, each in a Haiku 5.5 subagent that runs `research`, posts its cited findings as the ticket's resolution comment instead of a file, closes it, and adds its line to the map.
@@ -20,7 +20,7 @@ The work is charted as a **map**: one issue that names the **destination**, with
 
    | Type | Resolved by |
    |---|---|
-   | `consultation` (default) | `grilling` with the user, about goal, scope, behaviour, terms or structure |
+   | `consultation` (default) | `interview-me` with the user, about goal, scope, behaviour, terms or structure |
    | `prototype` | `prototype` with the user, when seeing it settles it faster than talking |
    | `research` | a subagent running `research`, for a fact outside the repo |
    | `task` | doing work a decision waits on: getting access, moving data to see its shape |
@@ -30,6 +30,6 @@ The work is charted as a **map**: one issue that names the **destination**, with
 4. Create the tickets the answer makes clear, and update or close those it overturns.
 5. **Stop after this one.** One decision per session keeps the map consistent for others.
 
-When nothing is left to decide, finish: `write-spec` from the decisions, or record where the decision landed. Then close the map.
+When nothing is left to decide, finish: `spec-driven-development` from the decisions, or record where the decision landed. Then close the map.
 
 Refer to maps and tickets by title with the link inside, never by bare number.

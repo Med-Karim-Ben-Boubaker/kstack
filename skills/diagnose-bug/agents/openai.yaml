@@ -1,3 +1,0 @@
-interface:
-  display_name: "Diagnose Bug"
-  short_description: "Reproduce a bug as a red test, fix it to green"

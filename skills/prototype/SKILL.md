@@ -5,8 +5,8 @@ description: "Builds throwaway code that answers one design question: a single-f
 
 A prototype is throwaway code that answers one question. Write the question at the top.
 
-- **"Does this logic or state model hold up?"** One HTML file a non-developer opens with a double-click: [LOGIC.md](LOGIC.md).
-- **"What should this look like?"** Several very different variants on one real page: [UI.md](UI.md).
+- **"Does this logic or state model hold up?"** One HTML file a non-developer opens with a double-click: [logic.md](logic.md).
+- **"What should this look like?"** Several very different variants on one real page: [ui.md](ui.md).
 
 For both:
 
