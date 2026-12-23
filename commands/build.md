@@ -17,11 +17,11 @@ Invoke the agent-skills:incremental-implementation skill alongside agent-skills:
 Take the Task, or the Feature's next one with no open blocker. If it isn't Ready, say what is missing and stop. Claim it and get on its branch, as ticket-tracking says. Then:
 
 1. Read the task's acceptance criteria. For a bug, also invoke agent-skills:debugging-and-error-recovery; for an optimization, agent-skills:performance-optimization
-2. Load relevant context (existing code, patterns, types)
+2. Load relevant context (existing code, patterns, types), and read the coding standards `AGENTS.md` points to: the code must follow their principles and design patterns
 3. Write a failing test for the expected behavior (RED)
 4. Implement the minimum code to pass the test (GREEN)
 5. Run the full test suite to check for regressions
-6. Run the build to verify compilation
+6. Run the build to verify compilation, and the repo's full check command (lint, types, structure)
 7. Commit with a descriptive message
 8. Close the Task if it belongs to a Feature
 9. If it stands alone, or was the Feature's last open Task, push the branch and open the merge request
