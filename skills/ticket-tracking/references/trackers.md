@@ -22,13 +22,13 @@ Read a description before you replace it, and write back everything you are not 
 
 ## Child Tasks on GitHub
 
-Create the Task as an issue, then attach it as a sub-issue by its database id:
-
 ```bash
-id=$(gh api "repos/{owner}/{repo}/issues/<task>" --jq .id)
-gh api -X POST "repos/{owner}/{repo}/issues/<feature>/sub_issues" -F sub_issue_id="$id"
-gh api "repos/{owner}/{repo}/issues/<feature>/sub_issues" --jq '.[]|"\(.number) \(.state) \(.title)"'
+gh issue edit <task> --parent <feature>
+gh issue edit <task> --add-blocked-by <blocker>
+gh issue view <feature> --json subIssues
 ```
+
+An older `gh` lacks these flags: update it.
 
 ## Child Tasks on GitLab
 
@@ -45,4 +45,8 @@ glab api graphql -f query='query { project(fullPath: "<group>/<project>") { work
 
 ## Blockers
 
-Start a blocked Task's description with `Blocked by: #<n>`. Where the tracker has blocking links, add them too: they show in its interface.
+Start a blocked Task's description with `Blocked by: #<n>`. Where the tracker has blocking links, add them too: they show in its interface. On GitLab they need a paid plan:
+
+```bash
+glab api -X POST "projects/:id/issues/<task>/links" -f target_project_id=<project id> -f target_issue_iid=<blocker> -f link_type=is_blocked_by
+```
