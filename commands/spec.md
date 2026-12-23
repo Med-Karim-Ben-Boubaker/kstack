@@ -1,15 +1,13 @@
 ---
-description: Start spec-driven development — write a structured specification before writing code
+description: Write what to build as a Feature ticket, for approval, before any code
 disable-model-invocation: true
 ---
 
-Invoke the agent-skills:spec-driven-development skill.
+Invoke the agent-skills:spec-driven-development skill alongside agent-skills:ticket-tracking.
 
-**With an issue tracker:** the spec is a feature ticket, per the skill's `references/shared/tickets.md`. Read `SPEC.md` below as that ticket, and give the user its link to approve.
+`$ARGUMENTS` is a ticket number (`/spec #20`) or a description. With a number, read the ticket first: an Idea's conclusions are the starting point, so don't ask again what they answer. Then check whether a shipped Feature ticket already covers this — that decides which flow applies.
 
-First check whether SPEC.md already exists in the project root — that decides which flow applies.
-
-**New spec** (no SPEC.md, or the request is unrelated to what it describes): Begin by understanding what the user wants to build. Ask clarifying questions about:
+**New spec** (nothing shipped covers it): Begin by understanding what the user wants to build. Ask clarifying questions about:
 1. The objective and target users
 2. Core features and acceptance criteria
 3. Tech stack preferences and constraints
@@ -19,6 +17,6 @@ Then generate a structured spec covering all six core areas: objective, commands
 
 If the request bundles several independently testable capabilities, first propose a capability map (module ids, dependency direction, build order) per the skill's Phase 0 and get it approved, then spec each module in dependency order.
 
-Save the spec as SPEC.md in the project root and confirm with the user before proceeding.
+Save the spec in the ticket, which becomes an Open Feature; without a ticket, create it. Give the user the link and wait for approval before proceeding. Write no spec file.
 
-**Delta spec** (SPEC.md exists and this request is a change to what it describes): do not overwrite it — write a delta spec (e.g. SPEC-<change-slug>.md) covering only the change, per the skill's Spec Evolution section, and confirm with the user before proceeding.
+**Delta spec** (this request changes what a shipped Feature describes): do not edit that ticket — write a delta spec covering only the change in a new Feature ticket that links it, per the skill's Spec Evolution section, and wait for approval before proceeding.

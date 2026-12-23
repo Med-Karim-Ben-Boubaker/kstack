@@ -9,8 +9,6 @@ description: Delivers changes incrementally in thin, verifiable slices. Use when
 
 Build in thin vertical slices — implement one piece, test it, verify it, then expand. Avoid implementing an entire feature in one pass. Each increment should leave the system in a working, testable state. This is the execution discipline that makes large features manageable.
 
-> **With an issue tracker:** each task is a child ticket. Claim it before the first slice, and close it after the last. See `references/shared/tickets.md`.
-
 ## When to Use
 
 - Implementing any multi-file change

@@ -1,9 +1,11 @@
 ---
-description: Run the pre-launch checklist via parallel fan-out to specialist personas, then synthesize a go/no-go decision
+description: Before a production release, check it with parallel specialist personas and give a go/no-go decision with a rollback plan
 disable-model-invocation: true
 ---
 
 Invoke the agent-skills:shipping-and-launch skill.
+
+The change to check is the release: everything merged since the last production release. If you can't tell which commit production runs, ask. Never deploy from this command; the user releases.
 
 `/ship` is a **fan-out orchestrator**. It runs three specialist personas in parallel against the current change, then merges their reports into a single go/no-go decision with a rollback plan. The personas operate independently — no shared state, no ordering — which is what makes parallel execution safe and useful here.
 
@@ -63,8 +65,6 @@ Produce a single output:
 - [security-auditor report]
 - [test-engineer report]
 ```
-
-**With an issue tracker:** on a GO, open the merge request for the feature branch, with the rollback plan and the acknowledged risks in it, per git-workflow-and-versioning's `references/shared/tickets.md`. The user merges it.
 
 ## Rules
 

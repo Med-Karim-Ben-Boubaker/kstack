@@ -1,38 +1,79 @@
 # kstack
 
-Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills) ([site](https://skills.addy.ie/)), with one addition: in a repo with an issue tracker, the spec, the plan and the tasks are tickets.
+Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills) ([site](https://skills.addy.ie/)), with one change: ideas, specs, plans and tasks live in the issue tracker, not in files.
 
-## Commands
+## Workflow
 
-| Phase | Command | With an issue tracker |
-|---|---|---|
-| Define | `/spec` | Writes a feature ticket, which you approve |
-| Define | `/constraints` | |
-| Plan | `/plan #12` | Adds the plan to the ticket and creates child tickets, after you approve |
-| Build | `/build #12`, `/build auto #12` | Builds the next child ticket, or all of them |
-| Verify | `/test` | |
-| Review | `/review`, `/code-simplify`, `/webperf`, `/a11y` | |
-| Ship | `/ship` | Opens one merge request, which you merge |
+```
+/spec → /plan → /build → /review → you merge
+                                       ↓
+                          /ship → you release to production
+```
 
-Skills also load by themselves when a task fits.
+Small work skips the first two: `/ticket` → `/build` → `/review` → you merge.
+
+| Command | Question | Output | Then you |
+|---|---|---|---|
+| `/ticket` | What do I not want to forget? | An Idea, a Feature or a Task | Choose when to start |
+| `/spec` | What are we building? | A Feature ticket | Approve |
+| `/plan #12` | In which steps? | The plan and its Tasks | Approve |
+| `/build #31`, `/build auto #12` | Does it work? | A tested merge request | Run `/review` |
+| `/review` | Is the code good? | A list of problems, on the merge request | Have them fixed, then merge |
+| `/ship` | Is it safe for users? | GO or NO-GO, and how to undo it | Release to production |
+
+`/review` runs for every merge request, `/ship` once per release.
+
+These are for special cases:
+
+| Command | Use it when |
+|---|---|
+| `/interview-me #20` | You don't know exactly what you want |
+| `/idea-refine #20` | You know what you want, but not which way to go |
+| `/test` | You only want tests; `/build` already writes them |
+| `/code-simplify` | The code works but is hard to read |
+| `/webperf`, `/a11y` | You want to check a web page's speed or accessibility |
+| `/constraints` | You want to set quality limits for a repo, usually once |
+
+## Tickets
+
+| Type | Meaning |
+|---|---|
+| **Idea** | Vague. Holds what an interview, research or a prototype concluded, until it becomes a Feature or a Task |
+| **Feature** | Big and defined. Holds the spec and the plan; each step is a child Task |
+| **Task** | Fits in one session: a bug, an optimization, a cleanup, or one step of a Feature |
+
+| Status | Meaning |
+|---|---|
+| **Open** | Something still has to be worked out |
+| **Ready** | An agent can build it without asking you |
+| **Parked** | Not a priority now |
+
+The repo keeps only the code and its decisions, in `docs/decisions/`.
+
+## Examples
+
+| Situation | Type |
+|---|---|
+| A big feature, now | `/spec Readers can export a law as PDF`, `/plan #12`, `/build auto #12`, `/review` |
+| Something vague | `/ticket Maybe compare two versions of a law`; later `/interview-me #20`, `/idea-refine #20`, `/spec #20` |
+| Not a priority | `/ticket Park: export to Word` |
+| A bug | `/ticket Export crashes on an empty law`, `/build #31`, `/review` |
+| Something slow | `/ticket Search takes 4 seconds, should be under 1`, `/build #32`, `/review` |
+| What to do next | `/ticket` |
 
 ## Skills
 
+They load by themselves when a task fits.
+
 | Phase | Skills |
 |---|---|
-| Meta | `using-agent-skills` |
+| Every phase | `using-agent-skills`, `ticket-tracking` (ours) |
 | Define | `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development` |
 | Plan | `planning-and-task-breakdown` |
 | Build | `incremental-implementation`, `test-driven-development`, `context-engineering`, `source-driven-development`, `doubt-driven-development`, `frontend-ui-engineering`, `api-and-interface-design` |
 | Verify | `browser-testing-with-devtools`, `debugging-and-error-recovery` |
 | Review | `code-review-and-quality`, `code-simplification`, `security-and-hardening`, `performance-optimization`, `accessibility-engineering` |
 | Ship | `git-workflow-and-versioning`, `ci-cd-and-automation`, `deprecation-and-migration`, `documentation-and-adrs`, `observability-and-instrumentation`, `shipping-and-launch` |
-
-## What differs from agent-skills
-
-- [`references/tickets.md`](references/tickets.md) says where everything goes in a tracker.
-- One "With an issue tracker" note in four skills and four commands points to it.
-- [`rules/commit-as-the-user.md`](rules/commit-as-the-user.md): commits never name an agent as co-author.
 
 ## Install
 
@@ -41,7 +82,9 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 ~/kstack/install.sh            # --claude or --codex for one tool, --remove to uninstall
 ```
 
-Rerun it after every change.
+Rerun it after every change. It also installs one rule, [`commit-as-the-user`](rules/commit-as-the-user.md): commits never name an agent as co-author.
+
+A repo needs an issue tracker. If its labels are not `idea`, `feature`, `task`, `ready` and `parked`, map them in its `AGENTS.md`.
 
 ## License
 
