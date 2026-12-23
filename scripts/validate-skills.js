@@ -3,7 +3,7 @@
  * validate-skills.js
  *
  * CLI that validates every skill in skills/ against the rules in
- * skills/write-for-agents/skill-anatomy.md, and every persona in agents/ against the three rules
+ * docs/skill-anatomy.md, and every persona in agents/ against the three rules
  * in docs/agents.md. The rules themselves live in scripts/lib/skill-lint.js
  * (a single source of truth, importable and unit-testable); this file is a thin
  * wrapper that walks the skills directory, runs the linter, prints the report,

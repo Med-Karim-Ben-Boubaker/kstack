@@ -3,7 +3,7 @@
  * skill-lint.js — the skill validation rules, as a shared library.
  *
  * This is the single source of truth for what makes a SKILL.md valid
- * (skills/write-for-agents/skill-anatomy.md). The CLI in scripts/validate-skills.js is a thin
+ * (docs/skill-anatomy.md). The CLI in scripts/validate-skills.js is a thin
  * wrapper over it. Splitting the rules out of the CLI keeps them importable
  * and unit-testable without spawning a process or touching the filesystem.
  *
@@ -31,7 +31,7 @@ const path = require('path');
 const MAX_DESCRIPTION_LENGTH = 1024;
 
 // SKILL.md loads in full the moment an agent activates the skill, so its length
-// is paid for on every activation (skills/write-for-agents/skill-anatomy.md -> Context Efficiency).
+// is paid for on every activation (docs/skill-anatomy.md -> Context Efficiency).
 // A warning, not an error: trimming a skill is an editorial call, and failing
 // CI on line count would block unrelated work on an over-budget skill.
 const MAX_SKILL_LINES = 500;
@@ -52,11 +52,11 @@ const SPEC_FRONTMATTER_KEYS = new Set([
 ]);
 
 // A skill directory name must be lowercase-hyphen-separated
-// (skills/write-for-agents/skill-anatomy.md → Naming Conventions).
+// (docs/skill-anatomy.md → Naming Conventions).
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // A description must state WHEN to use the skill, not just what it does
-// (skills/write-for-agents/skill-anatomy.md → Required). Accept the canonical "Use when …"
+// (docs/skill-anatomy.md → Required). Accept the canonical "Use when …"
 // plus the equivalent "Use before/after/during …" phrasings in use today.
 // Reject negated forms ("Do not use when …", "Don't use when …") — those
 // describe exclusions, not trigger conditions.
@@ -84,20 +84,8 @@ const REQUIRED_SECTIONS = [
 // Exemptions live HERE, not in skill frontmatter, so contributors
 // cannot bypass the validator by editing their own skill file.
 // Every entry must have a documented reason.
-const CONVERSATION_SKILL = 'Conversation or authoring skill outside the development lifecycle; its short text is the whole procedure.';
 const SECTION_EXEMPT_SKILLS = {
   'using-agent-skills': 'Meta-skill — orchestrates other skills; When-to-Use and Verification are not applicable to a routing document.',
-  'catch-me-up': CONVERSATION_SKILL,
-  'deepen-task': CONVERSATION_SKILL,
-  'diagram-code': CONVERSATION_SKILL,
-  'hand-off': CONVERSATION_SKILL,
-  'in-your-own-words': CONVERSATION_SKILL,
-  'make-video': CONVERSATION_SKILL,
-  'read-book': CONVERSATION_SKILL,
-  'research': CONVERSATION_SKILL,
-  'teach': CONVERSATION_SKILL,
-  'wait-what': CONVERSATION_SKILL,
-  'write-for-agents': CONVERSATION_SKILL,
 };
 
 // Regex patterns that indicate an explicit cross-skill reference.
@@ -629,7 +617,7 @@ function isEffectivelyEmpty(dir) {
  * SKILL.md. These rules need the filesystem, so they live here rather than in
  * the pure content linter. Returns an array of error strings.
  *
- * Enforced (skills/write-for-agents/skill-anatomy.md):
+ * Enforced (docs/skill-anatomy.md):
  *   - Supporting Files: "do not create an empty `scripts/` directory just to
  *     mirror other skills". Generalized to any subdirectory — an empty
  *     `references/` is noise for the same reason.

@@ -1,3 +1,0 @@
-interface:
-  display_name: "Use Browser"
-  short_description: "Pick one browser tool per job: test, debug, record proof, read logged-in sites"

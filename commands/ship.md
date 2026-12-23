@@ -1,8 +1,9 @@
 ---
 description: Run the pre-launch checklist via parallel fan-out to specialist personas, then synthesize a go/no-go decision
+disable-model-invocation: true
 ---
 
-Invoke the shipping-and-launch skill.
+Invoke the agent-skills:shipping-and-launch skill.
 
 `/ship` is a **fan-out orchestrator**. It runs three specialist personas in parallel against the current change, then merges their reports into a single go/no-go decision with a rollback plan. The personas operate independently — no shared state, no ordering — which is what makes parallel execution safe and useful here.
 
@@ -63,15 +64,7 @@ Produce a single output:
 - [test-engineer report]
 ```
 
-## Phase D — Merge request
-
-In a repo with an issue tracker, a GO ends in a merge request for the feature branch:
-
-1. Merge the default branch in and run the checks its pipeline runs, once, locally.
-2. Write the merge request with the `write-pr` skill, with the rollback plan and the acknowledged risks under **Merge danger**.
-3. Mark it ready and give the user the link. The user merges it.
-
-On a NO-GO, fix the blockers and rerun only the persona that found them.
+**With an issue tracker:** on a GO, open the merge request for the feature branch, with the rollback plan and the acknowledged risks in it, per git-workflow-and-versioning's `references/shared/tickets.md`. The user merges it.
 
 ## Rules
 

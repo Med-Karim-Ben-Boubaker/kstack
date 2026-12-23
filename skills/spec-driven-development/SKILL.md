@@ -9,6 +9,8 @@ description: Creates specs before coding. Use when starting a new project, featu
 
 Write a structured specification before writing any code. The spec is the shared source of truth between you and the human engineer — it defines what we're building, why, and how we'll know it's done. Code without a spec is guessing.
 
+> **With an issue tracker:** the spec is a feature ticket, not a `SPEC.md`. Where this skill says to save, commit or update the spec, do that to the ticket. See `references/shared/tickets.md`.
+
 ## When to Use
 
 - Starting a new project or feature
@@ -82,8 +84,6 @@ ASSUMPTIONS I'M MAKING:
 Don't silently fill in ambiguous requirements. The spec's entire purpose is to surface misunderstandings *before* code gets written — assumptions are the most dangerous form of misunderstanding.
 
 **Write a spec document covering these six core areas:**
-
-> **Repos with an issue tracker:** write the spec as a feature ticket, not as `SPEC.md`. Areas 2 to 6 below already stand in `AGENTS.md`, the coding standards and the linters: check that they do, and put only what this change adds into the ticket. See `references/shared/tickets.md`.
 
 1. **Objective** — What are we building and why? Who is the user? What does success look like?
 
@@ -172,11 +172,11 @@ REFRAMED SUCCESS CRITERIA:
 
 This lets you loop, retry, and problem-solve toward a clear goal rather than guessing what "faster" means.
 
-**Stop after writing the spec (CRITICAL).** Once the spec is saved, or its ticket is filed without the `ready` stage:
+**Stop after writing the spec (CRITICAL).** Once the spec is saved:
 
 1. Summarize it and list any Open Questions.
 2. Ask the human to approve it or request changes.
-3. **STOP YOUR TURN IMMEDIATELY.** Do NOT start Phase 2, invoke `planning-and-task-breakdown`, or write code in this turn. Planning starts only after the human approves the spec in a later turn; that approval sets the ticket's `ready` stage.
+3. **STOP YOUR TURN IMMEDIATELY.** Do NOT start Phase 2, invoke `planning-and-task-breakdown`, or write code in this turn. Planning starts only after the human approves the spec in a later turn.
 
 ### Phase 2: Plan
 
@@ -190,7 +190,7 @@ With the validated spec, generate a technical implementation plan:
 
 > Follow `planning-and-task-breakdown` for the dependency-graph mapping and vertical-slicing mechanics behind these steps; it is the canonical source. The bullets above are a lightweight summary; if they ever diverge, `planning-and-task-breakdown` takes precedence.
 >
-> **Output convention:** Save the plan to `tasks/plan.md` and record the task list in the task list target defined by `planning-and-task-breakdown` (default `tasks/todo.md`; projects may designate an external tracker instead). With a tracker, the plan is a section of the feature ticket and the tasks are its child tickets: see `references/shared/tickets.md`. Create `tasks/` if it does not exist. Downstream commands (`/build`, etc.) expect these defaults.
+> **Output convention:** Save the plan to `tasks/plan.md` and record the task list in the task list target defined by `planning-and-task-breakdown` (default `tasks/todo.md`; projects may designate an external tracker instead). Create `tasks/` if it does not exist. Downstream commands (`/build`, etc.) expect these defaults.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
 
@@ -226,7 +226,7 @@ The spec is a living document, not a one-time artifact:
 
 - **Update when decisions change** — If you discover the data model needs to change, update the spec first, then implement.
 - **Update when scope changes** — Features added or cut should be reflected in the spec.
-- **Commit the spec** — The spec belongs in version control alongside the code. A spec kept as a ticket stays in the tracker instead.
+- **Commit the spec** — The spec belongs in version control alongside the code.
 - **Reference the spec in PRs** — Link back to the spec section that each PR implements.
 
 ## Spec Evolution: V1 Scoping and Follow-Up Changes
@@ -266,9 +266,7 @@ Status: proposed
 
 Save it alongside the original (e.g. `SPEC-postgres-migration.md` next to `SPEC.md`) and run it through the same gated workflow: human review, then plan, tasks, implement. Downstream commands know this convention — `/build auto` accepts a root-level `SPEC-<change>.md` as the spec for a follow-up change and treats it as a planning artifact in its clean-baseline check. Keep one change per delta spec — that keeps each plan/build cycle small and reviewable.
 
-With a tracker, a follow-up change is a new feature ticket that links the shipped one, and nothing is folded back: the closed ticket records what was built then, the code and its tests describe the system now.
-
-Without one, after the change ships, fold the outcome into the original spec (per Keeping the Spec Alive) so it stays the source of truth for what exists, and mark the delta implemented by changing its `Status:` line to `Status: implemented`. The original spec always describes the current system; delta specs describe transitions.
+After the change ships, fold the outcome into the original spec (per Keeping the Spec Alive) so it stays the source of truth for what exists, and mark the delta implemented by changing its `Status:` line to `Status: implemented`. The original spec always describes the current system; delta specs describe transitions.
 
 ## Common Rationalizations
 
@@ -306,7 +304,7 @@ Before proceeding to implementation, confirm:
 - [ ] The turn ended after saving the spec; approval came in a later turn
 - [ ] Success criteria are specific and testable
 - [ ] Boundaries (Always/Ask First/Never) are defined
-- [ ] The spec is saved to a file in the repository, or filed as a feature ticket when the repo has a tracker
+- [ ] The spec is saved to a file in the repository
 - [ ] Ideas cut from this version are captured under Out of Scope (Deferred), not silently dropped or silently included
 - [ ] If this is a change to a shipped spec, it is a delta spec referencing the original, not a rewrite of it
 - [ ] If the request bundles several independently testable capabilities, a capability map (module ids, dependency direction, build order) was approved before any module spec was written

@@ -145,7 +145,7 @@ Before looking at code, understand the intent:
 
 ```
 - What is this change trying to accomplish?
-- What spec, task or ticket does it implement?
+- What spec or task does it implement?
 - What is the expected behavior change?
 ```
 

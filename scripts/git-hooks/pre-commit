@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 cd "$(git rev-parse --show-toplevel)"
-python3 scripts/check-skills.py
 node scripts/sync-shared-references.js --check
 node scripts/validate-reference-links.js >/dev/null || { node scripts/validate-reference-links.js; exit 1; }
 node scripts/validate-skills.js >/dev/null || { node scripts/validate-skills.js; exit 1; }

@@ -137,8 +137,6 @@ Root cause fix (good):
 
 Ask: "Why does this happen?" until you reach the actual cause, not just where it manifests.
 
-When the bug is a ticket, add the cause, the failing test and the fix to it under `## Diagnosis` before you close it (see the `write-issue` skill).
-
 ### Step 5: Guard Against Recurrence
 
 Write a test that catches this specific failure:

@@ -19,22 +19,16 @@ Task arrives
     ├── Don't know what you want yet? ──────→ interview-me
     ├── Have a rough concept, need variants? → idea-refine
     ├── New project/feature/change? ──→ spec-driven-development
-    ├── Too big or foggy for one session? ──→ plan-large-work
-    ├── One design question to settle? ──→ prototype
-    ├── A term is unclear or new? ─────→ model-domain
-    ├── Repo not set up for agents? ───→ set-up-repo
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
-    ├── Filing or moving a ticket? ────→ write-issue
     ├── Implementing code? ────────────→ incremental-implementation
     │   ├── UI work? ─────────────────→ frontend-ui-engineering
     │   ├── API work? ────────────────→ api-and-interface-design
-    │   ├── Outside system to talk to? ─→ ports-and-adapters
     │   ├── Need better context? ─────→ context-engineering
     │   ├── Need doc-verified code? ───→ source-driven-development
     │   └── Stakes high / unfamiliar code? ──→ doubt-driven-development
     ├── Writing/running tests? ────────→ test-driven-development
-    │   └── Browser-based? ───────────→ browser-testing-with-devtools, use-browser
+    │   └── Browser-based? ───────────→ browser-testing-with-devtools
     ├── Something broke? ──────────────→ debugging-and-error-recovery
     ├── Reviewing code? ───────────────→ code-review-and-quality
     │   ├── Too complex? ─────────────→ code-simplification
@@ -42,7 +36,6 @@ Task arrives
     │   ├── Performance concerns? ────→ performance-optimization
     │   └── Accessibility concerns? ──→ accessibility-engineering
     ├── Committing/branching? ─────────→ git-workflow-and-versioning
-    ├── Opening a merge request? ──────→ write-pr
     ├── CI/CD pipeline work? ──────────→ ci-cd-and-automation
     ├── Deprecating/migrating? ────────→ deprecation-and-migration
     ├── Writing docs/ADRs? ───────────→ documentation-and-adrs
@@ -146,10 +139,6 @@ These are the subtle errors that look like productivity but create problems:
 
 4. **When in doubt, start with a spec.** If the task is non-trivial and there's no spec, begin with `spec-driven-development`.
 
-## Tickets
-
-In a repo with an issue tracker, the spec is a feature ticket, its tasks are child tickets, and the work ends in one merge request the user merges. `references/shared/tickets.md` says what goes where.
-
 ## Lifecycle Sequence
 
 For a complete feature, the typical skill sequence is:
@@ -183,8 +172,6 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
 | Define | spec-driven-development | Requirements and acceptance criteria before code |
 | Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
-| Plan | write-issue | File and move tickets by kind and stage |
-| Plan | plan-large-work | Map open decisions as tickets when one session is too small |
 | Build | incremental-implementation | Thin vertical slices, test each before expanding |
 | Build | source-driven-development | Verify against official docs before implementing |
 | Build | doubt-driven-development | Adversarial fresh-context review of every non-trivial decision |
@@ -204,5 +191,4 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Ship | deprecation-and-migration | Remove old systems and migrate users safely |
 | Ship | documentation-and-adrs | Document the why, not just the what |
 | Ship | observability-and-instrumentation | Structured logs, RED metrics, traces, symptom-based alerts |
-| Ship | write-pr | Merge request with a sketch, evidence and merge danger |
 | Ship | shipping-and-launch | Pre-launch checklist, monitoring, rollback plan |

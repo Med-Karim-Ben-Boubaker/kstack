@@ -9,6 +9,8 @@ description: Structures git workflow practices. Use when making any code change.
 
 Git is your safety net. Treat commits as save points, branches as sandboxes, and history as documentation. With AI agents generating code at high speed, disciplined version control is the mechanism that keeps changes manageable, reviewable, and reversible.
 
+> **With an issue tracker:** the branch is named after the feature ticket, commits name their child ticket, and the branch ends in one merge request. See `references/shared/tickets.md`.
+
 ## When to Use
 
 Always. Every code change flows through git.
@@ -143,8 +145,6 @@ fix/<short-description>       → fix/duplicate-tasks
 chore/<short-description>     → chore/update-deps
 refactor/<short-description>  → refactor/auth-module
 ```
-
-In a repo with an issue tracker, the branch carries the ticket number (`feature/<issue>-<short-description>`), commits say `Refs #<issue>`, and the repo's own commit format wins over the one above. `references/shared/tickets.md` says which branch merges where, and who merges it. Write the pull request with the `write-pr` skill.
 
 ## Working with Worktrees
 

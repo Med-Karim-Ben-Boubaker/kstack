@@ -9,6 +9,8 @@ description: Delivers changes incrementally in thin, verifiable slices. Use when
 
 Build in thin vertical slices — implement one piece, test it, verify it, then expand. Avoid implementing an entire feature in one pass. Each increment should leave the system in a working, testable state. This is the execution discipline that makes large features manageable.
 
+> **With an issue tracker:** each task is a child ticket. Claim it before the first slice, and close it after the last. See `references/shared/tickets.md`.
+
 ## When to Use
 
 - Implementing any multi-file change
@@ -40,8 +42,6 @@ For each slice:
 3. **Verify** — confirm the slice works as expected (tests pass, build succeeds, manual check)
 4. **Commit** -- save your progress with a descriptive message (see `git-workflow-and-versioning` for atomic commit guidance)
 5. **Move to the next slice** — carry forward, don't restart
-
-When the task is a ticket, claim it before the first slice and close it after the last one. `references/shared/tickets.md` names the branch, the worktree and who merges.
 
 ## Slicing Strategies
 
@@ -245,7 +245,6 @@ After completing all increments for a task:
 - [ ] The build is clean
 - [ ] The feature works end-to-end as specified
 - [ ] No uncommitted changes remain
-- [ ] The task's ticket is closed and names its commit, when the repo has a tracker
 
 ## See Also
 
