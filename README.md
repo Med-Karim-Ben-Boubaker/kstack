@@ -27,6 +27,7 @@ These are for special cases:
 
 | Command | Use it when |
 |---|---|
+| `/setup-repo` | You start using kstack in a repo, new or established |
 | `/interview-me #20` | You don't know exactly what you want |
 | `/idea-refine #20` | You know what you want, but not which way to go |
 | `/test` | You only want tests; `/build` already writes them |
@@ -67,6 +68,7 @@ They load by themselves when a task fits.
 
 | Phase | Skills |
 |---|---|
+| Once per repo | `setup-repo` (ours) |
 | Every phase | `using-agent-skills`, `ticket-tracking` (ours) |
 | Define | `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development` |
 | Plan | `planning-and-task-breakdown` |
@@ -84,7 +86,7 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 
 Rerun it after every change. It also installs one rule, [`commit-as-the-user`](rules/commit-as-the-user.md): commits never name an agent as co-author.
 
-A repo needs an issue tracker. If its labels are not `idea`, `feature`, `task`, `ready` and `parked`, map them in its `AGENTS.md`.
+Then run `/setup-repo` once in each repo. It adds what is missing: `AGENTS.md`, `CODING_STANDARDS.md`, the labels and the ticket templates. It also recommends linters and other checks, and installs the ones you pick.
 
 ## License
 
