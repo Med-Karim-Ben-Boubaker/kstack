@@ -60,20 +60,20 @@ Kind and stage are **scoped labels** (`kind::bug`, `stage::ready`; the strings a
 
 ## Issue templates
 
-One Markdown file per kind in `.gitlab/issue_templates/`: `Bug.md`, `Feature.md`, `Chore.md`. GitLab offers them in the issue form's template menu. Each holds the kind's template body, then quick actions that set the labels when the issue is created:
+One Markdown file each in `.gitlab/issue_templates/`: `Spec.md`, `Feature.md`, `Bug.md`, `Chore.md`. GitLab offers them in the issue form's template menu. `.gitlab/merge_request_templates/Default.md` fills every new merge request. Each issue template ends with quick actions that set the labels when the issue is created:
 
 ```markdown
 /label ~"kind::bug" ~"stage::needs-triage"
 ```
 
-`glab issue create` does not apply templates: write the body from `/write-issue` and pass `--label`.
+A spec has the kind `feature`. `glab` with `--description` applies no template: read the file, fill it, and pass `--label`.
 
 ## Merge requests
 
 - **Open**: `glab mr create --draft --title "..." --description "..." --target-branch <branch> --remove-source-branch --yes`, after the first push. The description starts with `Closes #<ticket>` lines (`Closes #12, #13` works); `/write-pr` writes the rest.
-- **Ready**: `glab mr update <mr> --ready` once the proofs are in.
+- **Ready**: `glab mr update <mr> --ready` once the evidence is in.
 - **Conflicts**: `glab api "projects/:id/merge_requests/<mr>" | jq -r .detailed_merge_status` answers `mergeable`, `conflict`, or `unchecked` or `checking` (GitLab is still working it out: ask again).
-- **Merge**: `glab mr merge <mr> --squash --remove-source-branch --yes` for a ticket; a feature or hotfix branch into the default branch keeps its commits: `glab mr merge <mr> --remove-source-branch --yes`. Only on the user's approval of that MR. Never merge locally or push to the target branch.
+- **Merge**: `glab mr merge <mr> --squash --remove-source-branch --yes` for a ticket; a feature or hotfix branch into the default branch keeps its commits: `glab mr merge <mr> --remove-source-branch --yes`. Into the default branch only on the user's approval of that MR; a child into its feature branch needs none. Never merge locally or push to the target branch.
 - **Upload a screenshot**: `glab api` can't send files, so use the API directly; the response's `markdown` field is the embed:
 
   ```bash

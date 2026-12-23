@@ -49,4 +49,4 @@ agent-browser --session <app> record start "$OUT/<flow>.mp4" --contact-sheet   #
 
 ## Deployed
 
-<!-- Optional: delete this section when the app runs only locally. Which dev environment an agent may deploy a branch to, the commands that build, deploy and reach it, what a person must start first, and what stays off limits (production, always). `prove-change` comes here only for a criterion that exists only deployed. -->
+<!-- Optional: delete this section when the app runs only locally. Which dev environment an agent may deploy a branch to, the commands that build, deploy and reach it, what a person must start first, and what stays off limits (production, always). `write-pr` comes here only for a criterion that exists only deployed. -->

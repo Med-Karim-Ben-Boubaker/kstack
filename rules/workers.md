@@ -10,7 +10,7 @@ A **worker** is another agent that takes one task, such as one ticket, and repor
    |---|---|
    | Gathers facts and judges little: exploring a codebase or dataset, web or docs research, reading sources and writing up what they say, mining logs or sessions, aggregating many results, however many agents run in parallel | Haiku 5.5 (`haiku`, `claude-haiku-5-5`) |
    | Follows a brief that leaves no decision open: browser automation, an end-to-end walk, a test run, a mechanical edit such as deleting comments | Haiku 5.5, with a brief you wrote that names every step and the expected result |
-   | Writes or fixes code, reviews, plans, designs, diagnoses, or synthesises findings into a recommendation | Opus 5.5 (`opus`, `claude-opus-5-5`), effort `medium` |
+   | Writes or fixes code, reviews, plans, designs, diagnoses, or synthesises findings into a recommendation | Opus 5.6 (`opus`, `claude-opus-5-6`), effort `medium` |
    | An eval run | The model under test |
 
    Raise Opus's effort only when the user asks. When a Haiku worker comes back wrong or stuck, rerun that task on Opus once and say so, instead of patching its output.
@@ -29,5 +29,5 @@ A **worker** is another agent that takes one task, such as one ticket, and repor
 | Five parallel agents research books, companies or docs and write up their sources | Subagents on `haiku`; you, or one Opus agent, write the comparison |
 | A worker drives the browser through a walkthrough you scripted step by step | Subagent on `haiku` |
 | A worker builds a child ticket, or reviews a diff | Subagent on `opus`, effort `medium` |
-| A skill names its own model, such as `remove-comments` (Haiku 5.5 only) | The skill's model, even for the code fixes it makes; no Opus rerun |
-| The environment's delegate tool lists a Fable model as its default | Pass Opus 5.5 or Haiku 5.5 explicitly |
+| A skill names its own model for a step, such as `make-video`'s Haiku QC panel | The skill's model for that step |
+| The environment's delegate tool lists a Fable model as its default | Pass Opus 5.6 or Haiku 5.5 explicitly |

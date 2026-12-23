@@ -1,187 +1,119 @@
 ---
 name: set-up-repo
-description: "Configures a repo for the engineering skills: issue tracker, labels and templates, checks and test policy, domain docs, and the run recipe and its sandbox. Use when the user or a calling skill asks to set up or reorganise a repo for these skills."
+description: "Sets up a repo for agents: its architecture and checks written in AGENTS.md, its conventions turned into lint rules, the issue tracker with labels and templates, and a run recipe with a sandbox. Use when asked to set up or reorganise a repo, add lint rules for its conventions, or describe its architecture for agents."
 ---
 
-# Setup Repo
+Explore, show a draft, write what the user approves. When the user asked for one part (the architecture, the lint rules), do only that part.
 
-Scaffold the per-repo configuration that the engineering skills assume:
+## 1. Explore
 
-- **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
-- **Issue labels and templates**: the label strings for the three kinds and five stages every issue carries (see `/write-issue`), and the tracker's issue templates
-- **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
-- **Run recipe**: how any agent starts the app, uses it the way a person would and captures what it shows, writing only to a **sandbox**, so `/prove-change` can prove a change works
+Read what exists: the remote, `AGENTS.md` and `CLAUDE.md`, `CODING_STANDARDS.md`, `GLOSSARY.md` (or `GLOSSARY-MAP.md`), `docs/adr/`, `docs/agents/`, `.scratch/`, the CI config, the linter config, the last 30 commit titles, and how the app starts and where it writes. Time the full test suite once. For the tracker, run the **Explore** commands of its seed file and count the open issues and labels.
 
-This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
+## 2. Agree on the draft
 
-## Process
+Lead with a recommendation for each part, and ask only where the repo leaves a real choice.
 
-### 1. Explore
+- **Architecture.** Derive it from the code and the ADRs, and mark what you inferred. When the code contradicts itself, ask which way is the intended one.
+- **Tracker.** The one the remote points at: [GitHub](./issue-tracker-github.md), [GitLab](./issue-tracker-gitlab.md), or [local files](./issue-tracker-local.md) without a remote. For another tracker, the user describes the workflow. It must be reachable from this folder with issues enabled.
+- **Labels.** The defaults below. In a repo with issues already, propose which existing label each one replaces, which to retire, and the relabelling of open issues. That changes shared state, so run it only after the user confirms.
+- **Domain docs.** One `GLOSSARY.md` and `docs/adr/` at the root. A `GLOSSARY-MAP.md` with one glossary per context only for a monorepo with several.
+- **Sandbox.** A value for every place the app writes: `.sandbox/<run>/` for files, a scratch prefix for a bucket, a throwaway database. A place no env var can redirect is **off limits** in the recipe, and worth an issue.
 
-Look at the current repo to understand its starting state. Read whatever exists; don't assume:
+| Role | GitLab | GitHub, local files | Colour |
+|---|---|---|---|
+| bug | `kind::bug` | `kind: bug` | `#d73a4a` |
+| feature | `kind::feature` | `kind: feature` | `#1d76db` |
+| chore | `kind::chore` | `kind: chore` | `#6e7781` |
+| needs-triage | `stage::needs-triage` | `stage: needs-triage` | `#fbca04` |
+| parked | `stage::parked` | `stage: parked` | `#c5def5` |
+| needs-investigation | `stage::needs-investigation` | `stage: needs-investigation` | `#d876e3` |
+| needs-input | `stage::needs-input` | `stage: needs-input` | `#f9d0c4` |
+| ready | `stage::ready` | `stage: ready` | `#0e8a16` |
 
-- `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
-- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
-- `docs/adr/` and any `src/*/docs/adr/` directories
-- `docs/agents/`: does this skill's prior output already exist?
-- `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- **Commit rules**: a commit convention in `AGENTS.md`/`CLAUDE.md`, `CONTRIBUTING.md`, a commitlint config or a commit-msg hook, and the shape of the last 30 titles (`git log --format=%s -30`).
-- **The tracker itself.** Once the remote tells you GitLab or GitHub (or `.scratch/` tells you local), run the **Explore** commands in that tracker's seed file: its labels (project and group), open issues and how they are labelled, issue templates, milestones, epics or projects. Count; don't read every issue. Note whether issues are enabled at all. This decides whether the repo is **new** (no tracker or no issues yet) or **established** (work already tracked).
-- **Checks**: the commands that typecheck, lint, run one test, run the full suite and the e2e tests, and run any eval or benchmark that calls a model, from `AGENTS.md`/`CLAUDE.md`, `package.json` scripts, a `Makefile`, `justfile` or `pyproject.toml`, and the CI config (`.gitlab-ci.yml`, `.github/workflows/`). Time the full suite once, with the runner's per-test timing (`pytest --durations=10` or its equivalent). Note any check the repo lacks, any check that runs only by hand with no CI trigger (`principle-test-what-breaks`, **Loops**), the slowest tests and why each is slow (`/tdd`'s FIRST), and whether any unit test calls a model or the network.
-- **Running it**: how a person starts and uses the app (README, `Makefile`, `package.json`, `docker-compose.yml`, `Procfile`, `.env.example`), what it needs (an env file, a database, a bucket, a GPU, a login), and every place it writes (folders, buckets, databases, trackers, outgoing messages), with the env var that sets each, if any. Note any run skill already in `.claude/skills/run-*/`.
-- Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+## 3. Write
 
-### 2. Present findings and ask
-
-Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next.
-
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip the section entirely when exploration already settled it (Section C when there's no monorepo).
-
-**Section A: Issue tracker.**
-
-> Explainer: The "issue tracker" is where issues live for this repo. Skills like `write-issue`, `write-spec` and `implement` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
-
-For a **new** repo, default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
-
-- **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
-- **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
-- **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
-- **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
-
-Record the choice in `docs/agents/issue-tracker.md`.
-
-A GitHub or GitLab tracker needs a reachable project with issues enabled. When the user picks one and none exists, offer to create it with the **Create** commands in the seed file, or get the URL of an existing one and wire it up (`git init` if needed, `git remote add origin <url>`). Done when `gh repo view` / `glab repo view` prints the project from inside this directory and issues are enabled; if it can't, stop and tell the user what's missing.
-
-**Section B: Issue labels.** Ask exactly one question:
-
-> Do you want to keep the default issue labels? (recommended: **yes**)
-
-The defaults use each tracker's native form: GitLab's scoped labels (`scope::value`, one value per scope), GitHub's plain labels with a prefix, and front matter keys in local files.
-
-| Role | GitLab | GitHub | Local front matter | Colour |
-|---|---|---|---|---|
-| bug | `kind::bug` | `kind: bug` | `kind: bug` | `#d73a4a` |
-| feature | `kind::feature` | `kind: feature` | `kind: feature` | `#1d76db` |
-| chore | `kind::chore` | `kind: chore` | `kind: chore` | `#6e7781` |
-| needs-triage | `stage::needs-triage` | `stage: needs-triage` | `stage: needs-triage` | `#fbca04` |
-| parked | `stage::parked` | `stage: parked` | `stage: parked` | `#c5def5` |
-| needs-investigation | `stage::needs-investigation` | `stage: needs-investigation` | `stage: needs-investigation` | `#d876e3` |
-| needs-input | `stage::needs-input` | `stage: needs-input` | `stage: needs-input` | `#f9d0c4` |
-| ready | `stage::ready` | `stage: ready` | `stage: ready` | `#0e8a16` |
-
-For a **new** repo, ask the question above; on **yes**, use the column for the tracker.
-
-For an **established** repo, don't ask it bare. Present a proposal built from what exploration found, then ask the user to accept or change each part:
-
-1. **Target labels.** The default labels for the tracker, and for each one the existing label or status that plays that role today and should be replaced by it (for example `bug` → `kind::bug`, `status::triage` → `stage::needs-triage`). Keep an existing label instead only when the user chooses to; record their choice in the mapping.
-2. **Labels outside the roles.** Areas, products, priorities: list them in `AGENTS.md` as this repo's own. Labels the target labels replace, or that are unused: propose retiring them once the open issues are moved.
-3. **Open issues.** How many have no kind, no stage, or a label being replaced, and the relabel that moves them to the target labels. Show the list and run it only after the user confirms: it changes shared tracker state.
-4. **Templates.** What exists, and the bug, feature and chore templates that should replace it. Merge or keep the existing ones only when the user chooses to.
-5. **Planning the skills don't cover** (milestones, epics, projects, boards): keep as they are, and say so in `docs/agents/issue-tracker.md` so the agent leaves them alone.
-
-Then ask whether to add the tracker's issue templates (recommended: **yes**), so issues filed by hand get the same sections and labels.
-
-**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
-
-Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
-
-**Section D: Run recipe.** Propose the sandbox, then the recipe.
-
-> Explainer: Tests check the code. The run recipe lets an agent use the software the way you would (open the page, run the command on a real input, run the pipeline on one small slice) and show you the screenshot or output. The sandbox is where those runs write: a local folder, a scratch bucket prefix, a dev database, never the real location. In Claude Code, `/run` and `/verify` follow the recipe too.
-
-Propose a sandbox value for each place the app writes: the gitignored `.sandbox/<run>/` for files, `s3://<dev-bucket>/sandbox/<run>/` for object storage, a dev or throwaway database, where `<run>` is the branch and short commit. A place no env var can redirect can't be sandboxed: list it as a **Config in code** finding (`principle-design-for-operations`), offer to file an issue, and mark it **off limits** in the recipe until it's fixed.
-
-### 3. Confirm and edit
-
-Show the user a draft of:
-
-- The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md` and `docs/agents/domain.md`
-- The run recipe, with its sandbox and off-limits lists
-- For an established repo: the labels to create or retire, and the relabel of open issues
-
-Let them edit before writing.
-
-### 4. Write
-
-**Pick the file to edit:**
-
-- If `CLAUDE.md` exists and is more than an `@AGENTS.md` import, edit it.
-- Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create; don't pick for them.
-
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
-
-If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
-
-The block:
+Edit whichever of `CLAUDE.md` and `AGENTS.md` holds the instructions; with neither, create `AGENTS.md`. Update an existing block in place and leave the user's other sections alone.
 
 ```markdown
+## Architecture
+
+[One sentence: what the system is and its style, such as "a modular monolith of ports and adapters".]
+
+[The folder tree, one line per part saying what it means.]
+
+- **Modules:** [each module or bounded context, and the words it owns].
+- **Imports run one way:** [the allowed order, such as `entrypoints → etl | read → law`].
+- **Where does it go?** [a new way in; a new outside system; a rule; a question; a setting: one place each].
+- **Patterns in use:** [each pattern, the file that shows it best, and the ADR that decided it].
+
+Checked by [the lint contracts and architecture tests]. More in [`CODING_STANDARDS.md`, the ADRs].
+
 ## Agent skills
 
 ### Issue tracker
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[Where issues live.] See `docs/agents/issue-tracker.md`.
 
 ### Issue labels
 
-Every issue gets one kind and one stage; `/write-issue` says how to choose them and what to write. In this repo:
-
-| Role | Label |
-|---|---|
-| bug | `<label>` |
-| … | … |
+[The role and label table.]
 
 ### Checks
 
 | Check | Command | When |
 |---|---|---|
-| Typecheck | `<command>` | While working, on changed files |
-| Lint | `<command>` | While working, on changed files |
-| One test | `<command> <path>::<name>` | Each scenario built, and every red → green cycle of a bug fix |
-| Full suite | `<command>` (takes about <time>) | Once, locally, with lint and typecheck, before a merge request into the default branch is marked ready; mark it ready only when they pass |
-| E2E tests | `<command>` | Once, before a merge request into the default branch is ready |
-| Scale test | `<command>` | Before the first real run of a new stage, and before a release that changes its limits |
-| Smoke test | `<command>` | After each deploy |
-| Evals | `<command>` | Only when a prompt, model, model setting or tool changed and the user asked |
+| Lint, types, import rules | `<command>` | While working, on changed files |
+| One test | `<command> <path>::<name>` | Each scenario: red, then green |
+| Full suite | `<command>` (<time>) | Once, before a merge request into the default branch is marked ready |
+| Browser tests | `<command>` | Once the other tests are green |
+| Evals | `<command>` | Only when the user asks |
 
-Code tests never call a model or the network: they use fakes, fixtures and recorded responses. Evals are not checks; they measure models.
+[Where a test starts the server and calls the API, and where the browser tests live. Without either, propose the first one as a ticket.]
 
-Tests are FIRST (`/tdd`): a unit test runs in under 100 ms. Tests that need a real database, network or browser are marked `<marker>`, so a quick run can leave them out (`<command to deselect them>`).
-
-[drop a row the repo has no command for, and say so]
+[Drop the rows the repo has no command for. Name the marker of tests that need a database, network or browser.]
 
 ### Commits
 
-[the repo's commit rules, or a pointer to where they live; when the repo has none, propose a format from its recent titles and confirm it with the user]. `/implement` follows these.
+[The repo's rules, or a format proposed from its recent titles.]
 
 ### Run
 
-`.claude/skills/run-<app>/SKILL.md` starts, uses and stops the app, writing only to the sandbox it names. Follow it to show a change working.
+`.claude/skills/run-<app>/SKILL.md` starts, uses and stops the app inside its sandbox.
 
 ### Domain docs
 
-[one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+[Where the glossary and ADRs live.] See `docs/agents/domain.md`.
 ```
 
-Then set up the tracker, following the **Labels** and **Issue templates** sections of its seed file below:
+Then:
 
-- **Labels**: on GitHub or GitLab, create each configured label the tracker lacks. Local files need none.
-- **Relabel and retire**, for an established repo, exactly as the user confirmed in step 3; report what changed.
-- **Issue templates**, if the user said yes: one per kind, each holding the body of `/write-issue`'s template for that kind (`templates/bug.md`, `feature.md`, `chore.md` in that skill's folder), placed where the tracker reads them.
+- `docs/agents/issue-tracker.md` from the tracker's seed file, `docs/agents/domain.md` from [domain.md](./domain.md).
+- The missing labels.
+- **The templates,** where the tracker reads them: [spec](./templates/spec.md), [feature](./templates/feature.md), [bug](./templates/bug.md), [chore](./templates/chore.md) and [merge request](./templates/merge-request.md). From then on the repo's copies are the ones the skills fill, so the repo may change them. Keep an existing template unless the user wants it replaced.
+- **CI,** when the repo has it: it runs on a merge request into the default branch and on the default branch, not on a merge request into a feature branch.
+- The run recipe from [run-recipe.md](./run-recipe.md), and `.sandbox/` in `.gitignore`. Follow it once from a fresh shell in a new worktree: it starts, answers, stops, and writes only to the sandbox.
 
-Then write the docs files using the seed templates in this skill folder as a starting point:
+## Lint rules
 
-- [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
-- [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
-- [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
-- [domain.md](./domain.md): domain doc consumer rules + layout
+A convention written as a sentence is read on every task, followed most of the time, and goes stale. The same convention as a check costs nothing to read and always holds. So for each convention in the repo's docs, ask **which tool can decide it**, add that check, and delete the sentence.
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+| Convention | Python | TypeScript |
+|---|---|---|
+| Naming, imports, dead code, function size and complexity, no `print` | Ruff | oxlint, or ESLint with typescript-eslint |
+| No untyped values, every case handled | Pyright strict | `strict`, `no-explicit-any`, `switch-exhaustiveness-check` |
+| Which layer or module may import which; which library stays in the adapters | import-linter contracts | `no-restricted-imports`, or dependency-cruiser |
+| A pattern of this repo: no I/O in the domain, no comments, no special case for one name | ast-grep rule in `lint/rules/`, with cases in `lint/tests/` | the same |
+| Every module has the agreed folders | a test in `tests/architecture/` | the same |
+| Commit titles; checks before a push | a git hook, repeated in CI | the same |
 
-Then write the run recipe to `.claude/skills/run-<app>/SKILL.md` from [run-recipe.md](./run-recipe.md), one per app the repo starts, and add `.sandbox/` to `.gitignore`. Prove it: from a fresh shell in a new worktree, follow only the recipe to start the app, use it once, capture one screenshot or output, and stop it. It's done when that works and nothing was written outside the sandbox; fix the recipe until it holds.
+- **The message says what to do instead:** "Read the ports with `usePorts()`: only `compose.ts` picks an adapter."
+- **See each rule go red** on a planted violation before you trust it.
+- **One command runs them all,** locally and in CI: `make lint`, or the repo's equivalent.
+- **Start with what already went wrong:** the corrections in review comments and in `AGENTS.md`. Take a rule only when this repo needs it. When existing code breaks a new rule, list the places and agree with the user whether to fix them now or exempt them by path.
+- **A correction becomes a check.** Put this line in the repo's `AGENTS.md`: "When an agent repeats a mistake a tool can catch, add the rule and its test, not a sentence."
 
-### 5. Done
+What stays in prose is what no tool decides: what the modules mean, why the structure is so, and where a new thing goes.
 
-Tell the user the setup is complete, what changed on the tracker, which engineering skills will now read from these files, and where the sandbox is, so they can open what the agents' runs produce. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+## 4. Report
+
+What was written, what changed on the tracker, which conventions are now checks and which stay prose, and where the sandbox is.

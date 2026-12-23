@@ -10,7 +10,7 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 ├── <feature-slug>/
 │   ├── spec.md                   the feature's spec
 │   └── issues/<NN>-<slug>.md     its tickets, numbered from 01, one file per ticket
-└── templates/                    bug.md, feature.md, chore.md, for filing by hand
+└── templates/                    spec.md, feature.md, bug.md, chore.md
 ```
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
@@ -38,7 +38,7 @@ blocked-by: [01, 02]
 
 ## Create
 
-`mkdir -p .scratch/issues .scratch/templates`, then write the three templates.
+`mkdir -p .scratch/issues .scratch/templates`, then write the templates.
 
 ## Labels
 
@@ -57,11 +57,11 @@ stage: needs-triage
 
 ## Issue templates
 
-`.scratch/templates/bug.md`, `feature.md`, `chore.md`: each is the kind's template body under front matter with its `kind:` and `stage: needs-triage`. Copy one to file an issue by hand.
+`.scratch/templates/spec.md`, `feature.md`, `bug.md`, `chore.md`: each has front matter with its `kind:` (a spec is a `feature`) and `stage: needs-triage`. Copy one to file an issue.
 
 ## Pull requests
 
-None: work merges locally. After the merge, close each ticket it finished as done, with a comment naming the merge commit. Keep the proofs' screenshots in `.scratch/<feature-slug>/proof/` and link them from the comment.
+None: work merges locally. After the merge, close each ticket it finished as done, with a comment naming the merge commit. Keep the evidence's screenshots in `.scratch/<feature-slug>/evidence/` and link them from the comment.
 
 ## When a skill says "publish to the issue tracker"
 

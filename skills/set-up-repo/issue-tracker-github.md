@@ -49,7 +49,7 @@ GitHub has no scoped labels, so kind and stage are plain labels with a prefix (`
 
 ## Issue templates
 
-One Markdown file per kind in `.github/ISSUE_TEMPLATE/`: `bug.md`, `feature.md`, `chore.md`. GitHub offers them when someone opens a new issue. Each holds the kind's template body under front matter that names it and sets the labels:
+One Markdown file each in `.github/ISSUE_TEMPLATE/`: `spec.md`, `feature.md`, `bug.md`, `chore.md`. GitHub offers them when someone opens a new issue. `.github/pull_request_template.md` fills every new PR. Each issue template sits under front matter that names it and sets the labels:
 
 ```markdown
 ---
@@ -59,16 +59,16 @@ labels: ["kind: bug", "stage: needs-triage"]
 ---
 ```
 
-`gh issue create --body` does not apply templates: write the body from `/write-issue` and pass `--label`.
+A spec has the kind `feature`. `gh` with `--body` applies no template: read the file, fill it, and pass `--label`.
 
 File issues only into the user's own repo. Never file into the repo these skills come from unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
 ## Pull requests
 
 - **Open**: `gh pr create --draft --title "..." --body "..." --base <branch>`, after the first push. The body starts with one `Closes #<ticket>` line per ticket (GitHub needs the keyword before each number); `/write-pr` writes the rest.
-- **Ready**: `gh pr ready <pr>` once the proofs are in.
+- **Ready**: `gh pr ready <pr>` once the evidence is in.
 - **Conflicts**: `gh pr view <pr> --json mergeable --jq .mergeable` answers `MERGEABLE`, `CONFLICTING` or `UNKNOWN` (GitHub is still working it out: ask again).
-- **Merge**: `gh pr merge <pr> --squash --delete-branch` for a ticket; a feature or hotfix branch into the default branch keeps its commits: `gh pr merge <pr> --merge --delete-branch`. Only on the user's approval of that PR. Never merge locally or push to the base branch.
+- **Merge**: `gh pr merge <pr> --squash --delete-branch` for a ticket; a feature or hotfix branch into the default branch keeps its commits: `gh pr merge <pr> --merge --delete-branch`. Into the default branch only on the user's approval of that PR; a child into its feature branch needs none. Never merge locally or push to the base branch.
 - **Upload a screenshot**: GitHub has no API for PR attachments, so keep images on an orphan `pr-assets` branch, in a folder per PR branch, and remove the worktree after:
 
   ```bash

@@ -1,3 +1,0 @@
-interface:
-  display_name: "Recall"
-  short_description: "Where did I leave off: rebuild recent context into a brief"
