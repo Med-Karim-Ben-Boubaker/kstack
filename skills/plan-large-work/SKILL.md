@@ -3,7 +3,18 @@ name: plan-large-work
 description: "Plans work too big or too foggy for one agent session as a map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, ambiguous, multi-session work or map its open decisions."
 ---
 
+# Plan Large Work
+
+## Overview
+
 The work is charted as a **map**: one issue that names the **destination**, with **decision tickets** as its children. A ticket is a question whose answer is a decision, not a piece of the build. Read [map.md](map.md) for the bodies, an example and the tracker mechanics before you create or edit one.
+
+## When to Use
+
+- The way to the goal is unclear and holds many open decisions
+- Planning will take several sessions or several people
+
+**When NOT to use:** The decisions fit one conversation (`interview-me`, then `spec-driven-development`), or everything is decided and only needs splitting (`planning-and-task-breakdown`).
 
 ## Chart the map
 
@@ -33,3 +44,22 @@ The work is charted as a **map**: one issue that names the **destination**, with
 When nothing is left to decide, finish: `spec-driven-development` from the decisions, or record where the decision landed. Then close the map.
 
 Refer to maps and tickets by title with the link inside, never by bare number.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I can guess the user's answer and keep going" | A consultation answered by the agent is an assumption with a ticket number. |
+| "I'll resolve a few tickets while I'm here" | Each answer changes the map. One decision per session keeps it consistent for others. |
+
+## Red Flags
+
+- Tickets that describe work to build instead of a question
+- A map that repeats the answers instead of linking them
+- A decision posted without the user's answer
+
+## Verification
+
+- [ ] The map names its destination
+- [ ] Every ticket is a question with a `plan:<type>` label
+- [ ] The resolved ticket holds its answer, is closed, and has a line under **Decisions so far**

@@ -9,4 +9,4 @@ kstack forbids comments that explain our own code, but a deliberate shortcut kee
 
 ## Consequences
 
-A shortcut comment is allowed only with both parts, the limit and the upgrade trigger; one missing either is a review finding. review-code checks the shortcuts in the files a diff touches and flags a change that crosses a limit.
+A shortcut comment is allowed only with both parts, the limit and the upgrade trigger; one missing either is a review finding. A review checks the shortcuts in the files a diff touches and flags a change that crosses a limit.

@@ -1,10 +1,12 @@
 # Credits
 
-From ponytail by DietrichGebert: "Keep it small" in `rules/engineering-defaults.md` (the order of options, the small solution with a complete change, the `shortcut:` comment and the never-cut list), and in `skills/review-code` the preference for fixes that delete code.
+From [agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani, version 0.6.21 at `702dac3`: 26 skills, everything in `commands/` and `agents/`, `docs/agents.md`, `skills/write-for-agents/skill-anatomy.md`, every file in `references/` except `tickets.md`, and the `.js` files in `scripts/`. Used under the MIT License in [LICENSE-agent-skills](LICENSE-agent-skills), with changes to work from tickets.
 
-From skills by Matt Pocock: the interview in `skills/grilling` (design tree, rounds, frontier, facts and decisions), and the summary, evidence and merge danger sections in `skills/write-pr`.
+From ponytail by DietrichGebert: "Keep it small" in `rules/engineering-defaults.md` (the order of options, the small solution with a complete change, the `shortcut:` comment and the never-cut list).
 
-Both are used under the MIT License:
+From skills by Matt Pocock: the summary, evidence and merge danger sections in `skills/write-pr`.
+
+The last two are used under the MIT License:
 
 Copyright (c) 2026 DietrichGebert
 Copyright (c) 2026 Matt Pocock

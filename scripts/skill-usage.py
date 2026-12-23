@@ -68,7 +68,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--since", type=datetime.date.fromisoformat, help="only count events on or after YYYY-MM-DD")
     parser.add_argument("--projects-dir", default=os.path.expanduser("~/.claude/projects"))
-    parser.add_argument("--skills-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."),
+    parser.add_argument("--skills-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills"),
                         help="kstack's skills/ folder, to list skills never loaded")
     args = parser.parse_args()
     loads, typed, runs, seconds = scan(args.projects_dir, args.since)

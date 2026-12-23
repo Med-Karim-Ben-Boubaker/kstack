@@ -1,6 +1,6 @@
 ---
 name: deepen-task
-description: "Does a task like the field's best professional: classifies the problem in expert terms, finds the canonical reference and how strong teams built it, names the raw material, instruments and outside judge, then carries it out until the judge has run. Use to deepen a task, do it like a professional, name a problem, or sharpen a prompt."
+description: "Does a task like the field's best professional: classifies the problem in expert terms, finds the canonical reference and how strong teams built it, names the raw material, instruments and outside judge, then carries it out until the judge has run. Use when asked to deepen a task, do it like a professional, name a problem, or sharpen a prompt."
 ---
 
 The user wants the same task done with the methods of the best professional in the field: deeper, not bigger. A technical term earns its place only by what it brings: the model behind it, the standard solution, the check that proves it. The task is what the user passed, or the last one in the conversation.

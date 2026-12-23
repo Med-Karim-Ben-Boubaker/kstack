@@ -4,20 +4,23 @@ These hold for every plan, design and change. Skills rely on them and don't repe
 
 ## The workflow
 
-Work moves through three phases. Know which one you are in, and say so in one line when it changes. A one-line fix goes straight to Build.
+Know which phase you are in, and say so in one line when it changes. A one-line fix goes straight to Build.
 
-| Phase | Skills | It ends when |
-|---|---|---|
-| **Plan** | `grilling`, then `write-spec`; `diagnose-bug` for a bug | A ticket holds the scenarios the user approved |
-| **Build** | `implement`: one agent writes the failing tests, another makes them pass | Every scenario is green |
-| **Verify** | `review-code` once, then `write-pr` | The merge request shows it working, and it is merged |
+| Phase | Command | Skills | It ends when |
+|---|---|---|---|
+| **Define** | `/spec` | `interview-me`, `spec-driven-development` | The user approved the feature ticket and its scenarios |
+| **Plan** | `/plan` | `planning-and-task-breakdown` | The user approved the child tickets |
+| **Build** | `/build`, `/build auto` | `incremental-implementation`, `test-driven-development`; `debugging-and-error-recovery` for a bug | Every scenario is green |
+| **Review** | `/review`, `/code-simplify` | `code-review-and-quality`, `code-simplification` | Nothing critical or required is open |
+| **Ship** | `/ship` | `shipping-and-launch`, `write-pr` | The merge request shows it working, and the user merged it |
 
-- **What is written where:** the ticket holds what gets built, an ADR holds why a hard-to-reverse decision was made, the merge request holds the evidence. Specs never go into the repo.
+- **What is written where:** the ticket holds what gets built, an ADR holds why a hard-to-reverse decision was made, the merge request holds the evidence. Specs never go into a repo that has a tracker.
 - **Merging:** a child ticket merges into its feature branch by itself, with no approval and no CI. Into the default branch, only the user merges, unless they say otherwise for that merge request.
+- **Who wins:** the user's words, then the repo's own rules, then these rules, then a skill.
 
 ## Think ahead
 
-- **Inputs and outputs before code.** Before you write a function that has a branch, a limit or outside input, state what goes in (the real range, and the worst case from real data), what comes out, and what happens on bad input. Write each as a scenario: given this, when that, then this result. For a whole feature, use `grilling`.
+- **Inputs and outputs before code.** Before you write a function that has a branch, a limit or outside input, state what goes in (the real range, and the worst case from real data), what comes out, and what happens on bad input. Write each as a scenario: given this, when that, then this result. For a whole feature, use `/spec`.
 - **An outcome nobody has stated is a question for the user**, never a guess.
 
 ## Keep it small

@@ -6,8 +6,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
-MODEL_DESCRIPTION_MAX = 60
-MODEL_DESCRIPTION_TOTAL_MAX = 2120
+MODEL_DESCRIPTION_TOTAL_MAX = 2600
 REFERENCE = re.compile(r'Skill tool with [`"]([a-z0-9:-]+)[`"]|\b(principle-[a-z0-9-]+)\b')
 LINK = re.compile(r"\]\(((?!https?:|#|mailto:)[^)\s]+)\)")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
@@ -49,8 +48,6 @@ def main():
             errors.append(f"skills/{name}/agents/openai.yaml: allow_implicit_invocation: false blocks agents and workers from loading it")
         if not description:
             errors.append(f"skills/{name}/SKILL.md: no description")
-        elif words > MODEL_DESCRIPTION_MAX:
-            errors.append(f"skills/{name}/SKILL.md: description has {words} words, budget {MODEL_DESCRIPTION_MAX}")
         total_model_words += words
     if total_model_words > MODEL_DESCRIPTION_TOTAL_MAX:
         errors.append(f"descriptions total {total_model_words} words, budget {MODEL_DESCRIPTION_TOTAL_MAX}")

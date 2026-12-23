@@ -21,10 +21,10 @@ A **worker** is another agent that takes one task, such as one ticket, and repor
 
 | Situation | Do |
 |---|---|
-| `/implement` on a spec needs a worker per child ticket, and the environment offers its own way to start agents in new workspaces | Start them that way; skip `git worktree add` |
+| `/build` on a feature ticket needs a worker per child ticket, and the environment offers its own way to start agents in new workspaces | Start them that way; skip `git worktree add` |
 | Plain Claude Code, no such mechanism | Start a subagent with worktree isolation, give it a time budget, track it in a progress file |
 | A worker's merge request has a conflict | Send the fix to that same worker through the environment, or to a fresh subagent where there is no way to message one |
-| You ran `/implement` as a worker and the merge request merged | Delete the ticket branch; leave the worktree to whoever created it |
+| You ran `/build` as a worker and the merge request merged | Delete the ticket branch; leave the worktree to whoever created it |
 | You need to find where a feature is wired across the codebase | `Explore` subagent on `haiku` |
 | Five parallel agents research books, companies or docs and write up their sources | Subagents on `haiku`; you, or one Opus agent, write the comparison |
 | A worker drives the browser through a walkthrough you scripted step by step | Subagent on `haiku` |

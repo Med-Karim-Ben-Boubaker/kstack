@@ -3,7 +3,19 @@ name: set-up-repo
 description: "Sets up a repo for agents: its architecture and checks written in AGENTS.md, its conventions turned into lint rules, the issue tracker with labels and templates, and a run recipe with a sandbox. Use when asked to set up or reorganise a repo, add lint rules for its conventions, or describe its architecture for agents."
 ---
 
-Explore, show a draft, write what the user approves. When the user asked for one part (the architecture, the lint rules), do only that part.
+# Set Up a Repo for Agents
+
+## Overview
+
+Give a repo what every other skill reads: its architecture and commands in `AGENTS.md`, its conventions as lint rules, its tracker with labels and templates, and a way to run it safely. Explore, show a draft, write what the user approves.
+
+## When to Use
+
+- A repo has no `AGENTS.md`, or no `docs/agents/issue-tracker.md`
+- A convention should become a lint rule
+- When the user asked for one part (the architecture, the lint rules), do only that part
+
+**When NOT to use:** Choosing coverage, performance or accessibility targets (`constraint-driven-development`), or tuning what an agent sees in one session (`context-engineering`).
 
 ## 1. Explore
 
@@ -117,3 +129,23 @@ What stays in prose is what no tool decides: what the modules mean, why the stru
 ## 4. Report
 
 What was written, what changed on the tracker, which conventions are now checks and which stay prose, and where the sandbox is.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "I'll write the convention down, a lint rule is overkill" | A sentence is read every time and followed sometimes. A check costs nothing to read and always holds. |
+| "The code shows the architecture, no need to ask" | Where the code contradicts itself, only the user knows which way is intended. |
+
+## Red Flags
+
+- Labels or templates changed on the tracker without the user's yes
+- A lint rule nobody has seen fail
+- A run recipe that was never followed from a fresh shell
+
+## Verification
+
+- [ ] Another agent finds the build, test and run commands in `AGENTS.md`
+- [ ] Each new lint rule went red on a planted violation
+- [ ] The labels and templates exist on the tracker
+- [ ] The run recipe worked once in a new worktree and wrote only to the sandbox

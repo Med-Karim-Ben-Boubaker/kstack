@@ -1,6 +1,6 @@
 ---
 name: teach
-description: "Explains a body of work until the user understands it: what it is, how it works and why it was built that way, at their pace. Use for 'teach me this', 'how does X work' or 'help me understand X'."
+description: "Explains a body of work until the user understands it: what it is, how it works and why it was built that way, at their pace. Use when the user says 'teach me this', 'how does X work' or 'help me understand X'."
 ---
 
 Explain what it is, how it works and why it is built that way. Change nothing.

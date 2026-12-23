@@ -3,7 +3,19 @@ name: use-browser
 description: "Picks one browser tool per job and drives it: agent-browser to test, dogfood, debug and record video proof of a web app; opencli to read data from the user's logged-in Chrome; T3 Code's preview only when the user watches. Use before any browser work, including proving a UI change or reproducing a frontend bug."
 ---
 
+# Use a Browser
+
+## Overview
+
 Each job has one tool:
+
+## When to Use
+
+- Any browser work: testing, proving a UI change, reproducing a frontend bug, reading a site
+
+**When NOT to use:** Reading a public page: fetch it. For inspecting the DOM, network or performance with the chrome-devtools MCP server configured, follow `browser-testing-with-devtools`.
+
+## How It Works
 
 | Job | Tool |
 |---|---|
@@ -43,3 +55,21 @@ It acts as the user, with their cookies.
 - Look commands up first: `opencli list`, `opencli <site> --help`. Names are often not the obvious ones.
 - `[read]` commands run freely. A `[write]` command (post, like, message) runs only when the user asked for that exact action.
 - Fetch only what the task needs; some sites count views against a monthly limit.
+
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| "The command ran without errors, so the video shows it" | You can't watch a video. Look at the contact sheet. |
+| "I'll use the user's own Chrome, it's already logged in" | It acts as the user. A copied session in its own browser is enough to test. |
+
+## Red Flags
+
+- A `[write]` command the user didn't ask for
+- A saved login left on disk after the task
+- A recording of the user's own Chrome that others will see
+
+## Verification
+
+- [ ] The proof was looked at and shows the claim
+- [ ] The session is closed and any saved login is deleted

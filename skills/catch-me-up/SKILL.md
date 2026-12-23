@@ -1,6 +1,6 @@
 ---
 name: catch-me-up
-description: "Gets the user back into work they forgot about, one old thread or their recent work: checks whether it is still needed, then recaps it so they can scan it in 15 seconds, ending with one next step. Read-only until they pick. Use for 'catch me up' or 'where did I leave off'."
+description: "Gets the user back into work they forgot about, one old thread or their recent work: checks whether it is still needed, then recaps it so they can scan it in 15 seconds, ending with one next step. Read-only until they pick. Use when the user says 'catch me up' or 'where did I leave off'."
 ---
 
 Assume the user remembers nothing. This turn is read-only: nothing is closed, rebased or cleaned up until they pick.

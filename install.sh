@@ -3,10 +3,10 @@ set -euo pipefail
 
 usage() {
   cat <<'USAGE'
-Install kstack's skills, rules and hooks for Claude Code and Codex.
+Install kstack's skills, commands, agents, rules and hooks for Claude Code and Codex.
 
-  Claude Code: copies each skills/<name> into ~/.claude/skills/, links each rule into
-               ~/.claude/rules/ (or under $CLAUDE_CONFIG_DIR), and adds the hooks in
+  Claude Code: copies each skills/<name> into ~/.claude/skills/, links each rule, command and
+               agent into ~/.claude/rules/, commands/ and agents/ (or under $CLAUDE_CONFIG_DIR), and adds the hooks in
                hooks/ to ~/.claude/settings.json (backed up first; other
                settings and hooks are left alone).
   Codex:       copies each skills/<name> into ~/.agents/skills/ and writes all rules
@@ -14,7 +14,7 @@ Install kstack's skills, rules and hooks for Claude Code and Codex.
                the rest of that file is left alone.
 
 Each run deletes the skills it copied last time, then copies the current ones,
-so rerun after every skill change. Rules stay links into this clone.
+so rerun after every skill change. Rules, commands and agents stay links into this clone.
 
 Usage: ./install.sh [--claude] [--codex] [--remove] [--force] [--dry-run]
 
@@ -54,6 +54,8 @@ run() {
 
 shopt -s nullglob
 rules=("$repo"/rules/*.md)
+commands=("$repo"/commands/*.md)
+agents=("$repo"/agents/*.md)
 skills=("$repo"/skills/*/SKILL.md)
 skills=("${skills[@]%/SKILL.md}")
 if (( ${#rules[@]} == 0 || ${#skills[@]} == 0 )); then echo "no rules or skills in $repo" >&2; exit 1; fi
@@ -126,6 +128,10 @@ install_claude() {
   install_skills claude "$claude_dir/skills"
   unlink claude "$claude_dir/rules" "$repo/rules"
   link claude "$claude_dir/rules" "${rules[@]}"
+  unlink claude "$claude_dir/commands" "$repo/commands"
+  link claude "$claude_dir/commands" "${commands[@]}"
+  unlink claude "$claude_dir/agents" "$repo/agents"
+  link claude "$claude_dir/agents" "${agents[@]}"
   unlink claude "$claude_dir/output-styles" "$repo/output-styles"
   python3 -I "$repo/scripts/claude-settings.py" install "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
 }
@@ -134,6 +140,8 @@ remove_claude() {
   unlink claude "$claude_dir/skills" "$repo/skills" all
   remove_copies claude "$claude_dir/skills"
   unlink claude "$claude_dir/rules" "$repo/rules" all
+  unlink claude "$claude_dir/commands" "$repo/commands" all
+  unlink claude "$claude_dir/agents" "$repo/agents" all
   unlink claude "$claude_dir/output-styles" "$repo/output-styles" all
   python3 -I "$repo/scripts/claude-settings.py" remove "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
 }

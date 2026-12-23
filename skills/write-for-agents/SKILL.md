@@ -34,8 +34,9 @@ Text that tells the agent to be careful, check again or think harder costs time 
 
 ## Skills
 
-- One folder, `skills/<name>/SKILL.md`, with the same `name:`.
-- **The description** is loaded in every session and decides when the skill fires. Say what it does, then "Use when …" with the words the user really types, one trigger per case, in at most 60 words.
+Follow [skill-anatomy.md](skill-anatomy.md): frontmatter, sections, supporting files and naming. On top of it:
+
+- **The description** decides when the skill fires. Use the words the user really types, one trigger per case.
 - A skill that acts on shared state says "Use when the user, a calling skill or a worker's brief asks to …".
 - Never set `disable-model-invocation: true`, or `allow_implicit_invocation: false` for Codex: no agent or skill could load it then.
 - Give it a try on a real task, with and without. When the results don't differ, delete it.
