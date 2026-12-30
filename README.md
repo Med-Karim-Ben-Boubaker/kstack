@@ -73,6 +73,7 @@ They load by themselves when a task fits.
 | Once per repo | `setup-repo` (ours) |
 | Every phase | `using-agent-skills`, `ticket-tracking` (ours) |
 | Any task | `deepen-task` (ours) |
+| To explain something | `explain-video` (ours): a narrated video about a concept, code or a system |
 | Define | `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development` |
 | Plan | `planning-and-task-breakdown` |
 | Build | `incremental-implementation`, `test-driven-development`, `context-engineering`, `source-driven-development`, `doubt-driven-development`, `frontend-ui-engineering`, `api-and-interface-design` |

@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Explain Serif"; src: url("serif.woff2") format("woff2"); font-weight: 200 900; }
+  @font-face { font-family: "Explain Mono"; src: url("mono.woff2") format("woff2"); font-weight: 100 800; }
+  * { margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; }
+  text { white-space: pre; font-variant-ligatures: none; }
+</style>
+<body>
+<script src="data.js"></script>
+<script>
+  // Text is measured while the scene is built, so the fonts load first. stage.mjs waits for window.ready.
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src + " did not load")); document.body.append(s); });
+  window.ready = Promise.all(["400", "500", "600"].flatMap((w) => [`${w} 20px "Explain Serif"`, `${w} 20px "Explain Mono"`]).map((f) => document.fonts.load(f)))
+    .then(() => load("kit.js")).then(() => load("scene.js")).then(() => { if (window.sceneError) throw window.sceneError; });
+  window.addEventListener("error", (e) => { window.sceneError ||= e.error || new Error(e.message); });
+</script>
+</body>

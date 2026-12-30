@@ -1,0 +1,17 @@
+{
+  "title": "Cache aside",
+  "objective": "After this you can draw a read with a cache and say why the second one is fast.",
+  "icons": ["zap"],
+  "code": {
+    "read": { "title": "server · pseudocode", "pseudo": ["row = cache.get(id)", "if row is None:", "    row = db.query(id)", "    cache.set(id, row)", "return row"] }
+  },
+  "beats": [
+    { "id": "b1", "tone": "Curious, like a colleague at a whiteboard.", "lines": [
+      { "id": "s1", "text": "A page asks the server for one row, and the server asks the database." },
+      { "id": "s2", "text": "But first it looks in the cache. Nothing there yet." }
+    ] },
+    { "id": "b2", "tone": "Clear and a little pleased.", "lines": [
+      { "id": "s3", "text": "So it reads the row, and leaves a copy behind for next time." }
+    ] }
+  ]
+}
