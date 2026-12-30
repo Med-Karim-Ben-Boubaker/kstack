@@ -86,6 +86,7 @@ const REQUIRED_SECTIONS = [
 // Every entry must have a documented reason.
 const SECTION_EXEMPT_SKILLS = {
   'using-agent-skills': 'Meta-skill — orchestrates other skills; When-to-Use and Verification are not applicable to a routing document.',
+  'deepen-task': 'Conversation skill outside the development lifecycle; its short text is the whole procedure.',
 };
 
 // Regex patterns that indicate an explicit cross-skill reference.
