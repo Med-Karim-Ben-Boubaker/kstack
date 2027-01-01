@@ -21,6 +21,7 @@ Task arrives
     ├── Don't know what you want yet? ──────→ interview-me
     ├── Have a rough concept, need variants? → idea-refine
     ├── New project/feature/change? ──→ spec-driven-development
+    ├── Choosing a structure, pattern or name? → standards-and-naming
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
     ├── Implementing code? ────────────→ incremental-implementation
@@ -172,6 +173,7 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 |-------|-------|-----------------|
 | Once per repo | setup-repo | Write down the tracker, labels, commands and standards the other skills rely on |
 | Every phase | ticket-tracking | Ideas, specs, plans and tasks live in the issue tracker |
+| Every phase | standards-and-naming | Decide, name and audit by established rules, with their source |
 | Define | interview-me | Surface what the user actually wants before any plan, spec, or code exists |
 | Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
 | Define | spec-driven-development | Requirements and acceptance criteria before code |

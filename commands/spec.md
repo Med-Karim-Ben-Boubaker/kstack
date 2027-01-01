@@ -3,7 +3,7 @@ description: Write what to build as a Feature ticket, for approval, before any c
 disable-model-invocation: true
 ---
 
-Invoke the agent-skills:spec-driven-development skill alongside agent-skills:ticket-tracking.
+Invoke the agent-skills:spec-driven-development skill alongside agent-skills:ticket-tracking, and agent-skills:standards-and-naming before you settle its structure and names.
 
 `$ARGUMENTS` is a ticket number (`/spec #20`) or a description. With a number, read the ticket first: an Idea's conclusions are the starting point, so don't ask again what they answer. Then check whether a shipped Feature ticket already covers this — that decides which flow applies.
 

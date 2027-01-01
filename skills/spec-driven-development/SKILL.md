@@ -81,6 +81,8 @@ ASSUMPTIONS I'M MAKING:
 
 Don't silently fill in ambiguous requirements. The spec's entire purpose is to surface misunderstandings *before* code gets written — assumptions are the most dangerous form of misunderstanding.
 
+**Settle structure and names by established practice.** A spec fixes modules, patterns and names that everything after it builds on. Before you write them, follow the `standards-and-naming` skill, and put the rule and its source beside each choice.
+
 **Write a spec document covering these six core areas:**
 
 1. **Objective** — What are we building and why? Who is the user? What does success look like?
