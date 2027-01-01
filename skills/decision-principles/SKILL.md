@@ -50,7 +50,8 @@ If there is no `PRINCIPLES.md`, decide by `references/shared/starting-principles
 1. **Can it wait, or be made easy to change?** A decision behind a small interface, or made later with more knowledge, is often the best one.
 2. **Compare two designs that really differ,** each against the goal: what the next likely feature costs in each, and what each does to the whole system's simplicity.
 3. **Get evidence** where a number decides (`empirical-research`), and the known pattern where there is one (`standards-and-naming`).
-4. **Then decide.** More study is worth it only while it could still change the choice.
+4. **Have it attacked.** Run `doubt-driven-development` on the proposal before it goes into a spec, plan or decision record. Use one fresh reviewer, and another model only if the user asked for it: this replaces that skill's offer. In a subagent, return the decision to the main agent instead.
+5. **Then decide.** More study is worth it only while it could still change the choice.
 
 ### Step 5: Record it
 
@@ -119,6 +120,7 @@ When the user overrules a decision, that is the best case you will get. Write a 
 
 - [ ] Each decision names its goal or principle, and its trade-off
 - [ ] What is hard to change was compared with a second design before it was chosen
+- [ ] What is hard to change was reviewed by a fresh agent before it was recorded
 - [ ] Each choice you would have asked about has a decision record in the same commit
 - [ ] Every question to the user is one of the four kinds above
 - [ ] The user saw the decisions in the plan or the merge request
