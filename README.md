@@ -93,7 +93,7 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 ~/kstack/install.sh            # --claude or --codex for one tool, --remove to uninstall
 ```
 
-Rerun it after every change. It also installs two rules: [`commit-as-the-user`](rules/commit-as-the-user.md), commits never name an agent as co-author, and [`decide-and-record`](rules/decide-and-record.md), agents choose between options themselves and write down the trade-off.
+Rerun it after every change. It also installs three rules: [`commit-as-the-user`](rules/commit-as-the-user.md), commits never name an agent as co-author, [`decide-and-record`](rules/decide-and-record.md), agents choose between options themselves and write down the trade-off, and [`check-before-claiming`](rules/check-before-claiming.md), agents look before they state something.
 
 Then run `/setup-repo` once in each repo. It adds what is missing: `AGENTS.md`, `CODING_STANDARDS.md`, `PRINCIPLES.md`, the labels and the ticket templates. It also recommends linters and other checks, and installs the ones you pick.
 
