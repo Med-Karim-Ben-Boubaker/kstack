@@ -32,6 +32,7 @@ ADRs capture the reasoning behind significant technical decisions. They're the h
 - Deciding on an API architecture (REST vs. GraphQL vs. tRPC)
 - Choosing between build tools, hosting platforms, or infrastructure
 - Any decision that would be expensive to reverse
+- Any choice between defensible options that an agent made instead of asking the user (`decision-principles`). If it is easy to change, Context, Decision, Trade-off and Decided by are enough, in a few lines
 
 ### Match the existing convention first
 
@@ -56,6 +57,9 @@ Proposed | Accepted | Superseded by ADR-XXX | Deprecated
 ## Date
 2025-01-15
 
+## Decided by
+Agent, by P4 and G1 | The user | Team meeting of 2025-01-14 (link)
+
 ## Context
 We need a primary database for the task management application. Key requirements:
 - Relational data model (users, tasks, teams with relationships)
@@ -65,6 +69,10 @@ We need a primary database for the task management application. Key requirements
 
 ## Decision
 Use PostgreSQL with Prisma ORM.
+
+## Trade-off
+We accept running and paying for a database server, to get concurrent writes and search from one system.
+Revisit when: search needs ranking that PostgreSQL can't do.
 
 ## Alternatives Considered
 
@@ -98,6 +106,7 @@ PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
 
 - **Don't delete old ADRs.** They capture historical context.
 - When a decision changes, write a new ADR that references and supersedes the old one.
+- When two branches took the same number, the one merged later takes the next free number.
 
 ## Inline Documentation
 

@@ -30,6 +30,9 @@ These are for special cases:
 | Command | Use it when |
 |---|---|
 | `/setup-repo` | You start using kstack in a repo, new or established |
+| `/decision-principles` | You want the principles agents decide by written down, tested or changed |
+| `/project-goals` | Nobody can say whether a change made the project better |
+| `/empirical-research #20` | You don't know whether an idea is worth doing |
 | `/interview-me #20` | You don't know exactly what you want |
 | `/idea-refine #20` | You know what you want, but not which way to go |
 | `/test` | You only want tests; `/build` already writes them |
@@ -51,7 +54,7 @@ These are for special cases:
 | **Ready** | An agent can build it without asking you |
 | **Parked** | Not a priority now |
 
-The repo keeps only the code and its decisions, in `docs/decisions/`.
+The repo keeps only the code and what outlives a ticket. [File responsibilities](references/file-responsibilities.md) says which file answers which question, and which skill writes it.
 
 ## Examples
 
@@ -74,6 +77,7 @@ They load by themselves when a task fits.
 | Every phase | `using-agent-skills`, `ticket-tracking` (ours) |
 | Any task | `deepen-task` (ours) |
 | To decide, name or audit | `standards-and-naming` (ours): by established rules and terms, from the repo, a wiki of books and primary sources |
+| To let agents decide more | `decision-principles`, `project-goals`, `empirical-research` (ours): how you decide, what success is, and whether an idea is worth it |
 | To explain something | `explain-video` (ours): a narrated video about a concept, code or a system |
 | Define | `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development` |
 | Plan | `planning-and-task-breakdown` |
@@ -89,9 +93,9 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/kstack ~/kstack
 ~/kstack/install.sh            # --claude or --codex for one tool, --remove to uninstall
 ```
 
-Rerun it after every change. It also installs one rule, [`commit-as-the-user`](rules/commit-as-the-user.md): commits never name an agent as co-author.
+Rerun it after every change. It also installs two rules: [`commit-as-the-user`](rules/commit-as-the-user.md), commits never name an agent as co-author, and [`decide-and-record`](rules/decide-and-record.md), agents choose between options themselves and write down the trade-off.
 
-Then run `/setup-repo` once in each repo. It adds what is missing: `AGENTS.md`, `CODING_STANDARDS.md`, the labels and the ticket templates. It also recommends linters and other checks, and installs the ones you pick.
+Then run `/setup-repo` once in each repo. It adds what is missing: `AGENTS.md`, `CODING_STANDARDS.md`, `PRINCIPLES.md`, the labels and the ticket templates. It also recommends linters and other checks, and installs the ones you pick.
 
 ## License
 

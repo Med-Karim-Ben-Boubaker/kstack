@@ -22,6 +22,9 @@ Task arrives
     ├── Have a rough concept, need variants? → idea-refine
     ├── New project/feature/change? ──→ spec-driven-development
     ├── Choosing a structure, pattern or name? → standards-and-naming
+    ├── About to ask the user "A or B?" ─────→ decision-principles
+    ├── No measure of success, or "is this better?" → project-goals
+    ├── Is a new ask or idea worth doing? ──→ empirical-research
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
     ├── Implementing code? ────────────→ incremental-implementation
@@ -174,6 +177,9 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Once per repo | setup-repo | Write down the tracker, labels, commands and standards the other skills rely on |
 | Every phase | ticket-tracking | Ideas, specs, plans and tasks live in the issue tracker |
 | Every phase | standards-and-naming | Decide, name and audit by established rules, with their source |
+| Every phase | decision-principles | Choose as the user would, from goals and principles, and record the trade-off |
+| Every phase | project-goals | Measure success, for the project and each subsystem |
+| Define | empirical-research | Check an idea against principles, goals and an experiment, then give one verdict |
 | Define | interview-me | Surface what the user actually wants before any plan, spec, or code exists |
 | Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
 | Define | spec-driven-development | Requirements and acceptance criteria before code |

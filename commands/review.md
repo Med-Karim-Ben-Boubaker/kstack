@@ -7,7 +7,7 @@ Invoke the agent-skills:code-review-and-quality skill.
 
 Review the merge request in `$ARGUMENTS` (`/review !8`), or the current branch's. Read the ticket it closes: its acceptance criteria are the spec. Without a merge request, do the following on the local changes.
 
-Read the coding standards `AGENTS.md` points to, and run the repo's full check command. A change that breaks one of their principles or design patterns is a Required finding; name the principle.
+Read the coding standards `AGENTS.md` points to, and run the repo's full check command. A change that breaks one of them, or their design patterns, is a Required finding; name the standard.
 
 Review the changes across all five axes:
 

@@ -17,7 +17,7 @@ Invoke the agent-skills:incremental-implementation skill alongside agent-skills:
 Take the Task, or the Feature's next one with no open blocker. If it isn't Ready, say what is missing and stop. Claim it and get on its branch in its own worktree, as ticket-tracking says. Then:
 
 1. Read the task's acceptance criteria. For a bug, also invoke agent-skills:debugging-and-error-recovery; for an optimization, agent-skills:performance-optimization
-2. Load relevant context (existing code, patterns, types), and read the coding standards `AGENTS.md` points to: the code must follow their principles and design patterns
+2. Load relevant context (existing code, patterns, types), and read the coding standards `AGENTS.md` points to: the code must follow them and their design patterns
 3. Write a failing test for the expected behavior (RED)
 4. Implement the minimum code to pass the test (GREEN)
 5. Run the full test suite to check for regressions
@@ -38,7 +38,7 @@ Use this once a spec exists and you want to collapse plan + build into one run. 
 5. **Execute every task in dependency order,** each in a subagent with its own worktree, as ticket-tracking says; independent tasks run in parallel. Use each task's declared dependencies; if they aren't explicit, execute in the order the plan lists them. For each task, the subagent runs steps 1 to 7 of the default loop above (RED → GREEN → regression → build → commit); you merge it and close its ticket. Stage only the files that task touched — never `git add -A` blindly — and make one commit per task so any point is a clean rollback.
 6. **Stop and ask the user** (do not push through; let running tasks finish, start no new one) when:
    - a test can't be made to pass or the build breaks without an obvious fix → follow agent-skills:debugging-and-error-recovery
-   - the spec is ambiguous, or a task needs a decision the spec doesn't cover
+   - the spec is ambiguous, or a task needs a decision that agent-skills:decision-principles says to ask about; every other decision you make and record
    - a task is high-risk or irreversible — auth/permission changes, destructive data migrations, payments, deletions, deploys, anything touching secrets, **or anything you can't undo with `git revert`** → follow agent-skills:doubt-driven-development and get explicit sign-off before continuing
 
    After the user resolves a blocker, they re-invoke `/build auto` — it resumes from the next open Task.

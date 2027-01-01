@@ -13,13 +13,9 @@ Replace everything in brackets, and delete the lines and rows that don't apply.
 
 | File | Responsible for |
 |---|---|
-| `AGENTS.md` | How to work in this repo |
-| `CODING_STANDARDS.md` | What good code is here. Read it before writing or reviewing code |
-| `docs/decisions/` | Why a decision that is hard to reverse was made, one file each |
-| The issue tracker | Ideas, specs, plans and tasks. Never a file in the repo |
-| [Config of the checks] | Every rule a tool can check |
+| [The rows that apply, from file-responsibilities.md] | |
 
-[Other files that hold something an agent needs, such as a glossary.]
+[Other files that hold something an agent needs.]
 
 ## Issue tracker
 
@@ -46,18 +42,18 @@ Replace everything in brackets, and delete the lines and rows that don't apply.
 | Start the app | `[command]` |
 ```
 
-List `docs/decisions/` even before it exists; the first decision creates it. If the repo keeps its decisions elsewhere, name that place.
+Take the rows of the first table from `../references/shared/file-responsibilities.md`. List `docs/decisions/` even before it exists; the first decision creates it. If the repo keeps its decisions elsewhere, name that place.
 
 ## `CODING_STANDARDS.md`
 
-For an established repo, write the principles you found in this form. Only those you can show a file for, ten at most; a small repo may have three:
+For an established repo, write the rules you found in this form. Only those you can show a file for, ten at most; a small repo may have three:
 
 ```markdown
 # Coding standards
 
-What good code is in this repo. Rules a tool can check are in [the config files], not here.
+How code is written and software is designed in this repo. Rules a tool can check are in [the config files], not here.
 
-**[The principle as a short sentence.]** [What it means here, in one or two sentences.] See `[file that shows it]`.
+**[The rule as a short sentence.]** [What it means here, in one or two sentences.] See `[file that shows it]`.
 ```
 
 For an empty repo, start with these, and adapt the words to its language:
@@ -65,7 +61,7 @@ For an empty repo, start with these, and adapt the words to its language:
 ```markdown
 # Coding standards
 
-What good code is in this repo. Rules a tool can check are in their config, not here.
+How code is written and software is designed in this repo. Rules a tool can check are in their config, not here.
 
 **Simple until it pays.** Write the plainest code that works. An abstraction or pattern enters when the code needs it, not before.
 

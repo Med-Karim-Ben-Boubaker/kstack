@@ -22,4 +22,4 @@ A framework may need one more: a linter plugin, a type plugin or a schema check.
 
 ## Choosing the Tool for a Rule
 
-Use the first that can decide the rule: formatter, linter, type checker, import boundaries, ast-grep, then a test. What none of them can decide is a principle, and goes in `CODING_STANDARDS.md`.
+Use the first that can decide the rule: formatter, linter, type checker, import boundaries, ast-grep, then a test. What none of them can decide is a coding standard, and goes in `CODING_STANDARDS.md`.
