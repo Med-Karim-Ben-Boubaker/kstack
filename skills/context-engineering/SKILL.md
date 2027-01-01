@@ -37,7 +37,7 @@ Structure context from most persistent to most transient:
 
 ### Level 1: Rules Files
 
-Create a rules file that persists across sessions. This is the highest-leverage context you can provide.
+Create a rules file that persists across sessions. This is the highest-leverage context you can provide. The `setup-repo` skill writes it, as `AGENTS.md`, and keeps code conventions in `CODING_STANDARDS.md`; the example below shows what belongs in such files.
 
 **CLAUDE.md** (for Claude Code):
 ```markdown

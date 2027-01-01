@@ -20,6 +20,7 @@ The other skills are general. They need a few facts about each repo: where its t
 **When NOT to use:**
 
 - Setting measurable quality limits: `constraint-driven-development`
+- Writing down how the user decides, or what success is: `decision-principles`, `project-goals`
 - Building a pipeline: `ci-cd-and-automation`
 - Recording a decision: `documentation-and-adrs`
 
@@ -31,7 +32,7 @@ The other skills are general. They need a few facts about each repo: where its t
 
 | Essential: add it without asking | Optional: ask first |
 |---|---|
-| `AGENTS.md` (and `CLAUDE.md` importing it), `CODING_STANDARDS.md`, ticket and merge request templates, labels | Linters, type checkers, structural rules, import boundaries, a test runner, one command that runs them all |
+| `AGENTS.md` (and `CLAUDE.md` importing it), `CODING_STANDARDS.md`, `PRINCIPLES.md`, ticket and merge request templates, labels | Linters, type checkers, structural rules, import boundaries, a test runner, one command that runs them all |
 
 ## The Process
 
@@ -71,9 +72,10 @@ Use the starting texts in `references/templates.md`. Leave out any line that has
 
 1. **`AGENTS.md`.** What the project is, which file is responsible for what, the tracker with its labels and rules, and the commands. If the file exists, add only the sections it lacks.
 2. **`CLAUDE.md`.** One line, `@AGENTS.md`, for the agents that read this file instead. If it already holds instructions, leave them there and don't repeat them in `AGENTS.md`.
-3. **`CODING_STANDARDS.md`.** In an established repo, the principles its code already follows, each with a file that shows it. In an empty one, the short starting list. Only what needs judgement: a rule that a tool checks belongs in that tool's config. If another file is already the repo's standards, don't add a second one; point `AGENTS.md` to it. If a few rules stand elsewhere, point to them instead of copying them.
-4. **Labels.** Match the repo's labels to the types and statuses of `ticket-tracking` by meaning, not by name. A type may have several labels, such as `bug` and `chore` for a Task; create one more only for the part none of them covers. Follow the repo's naming style. Never rename or delete a label, and never relabel a ticket.
-5. **Templates.** One per ticket type, or per label when a type has several, and one for merge requests, for the people who file by hand. Skip those the repo already has a template for.
+3. **`CODING_STANDARDS.md`.** In an established repo, the rules its code already follows, each with a file that shows it. In an empty one, the short starting list. Only what needs judgement: a rule that a tool checks belongs in that tool's config. If another file is already the repo's standards, don't add a second one; point `AGENTS.md` to it. If a few rules stand elsewhere, point to them instead of copying them. A rule that isn't about written code goes where `references/shared/file-responsibilities.md` says; if that file doesn't exist yet, name the rule in the report with the skill that writes it.
+4. **`PRINCIPLES.md`.** The text in `references/shared/starting-principles.md`, as it is, so that agents can decide from the first day. Say in the report that `/decision-principles` adapts it to this project, and `/project-goals` gives it goals to decide by.
+5. **Labels.** Match the repo's labels to the types and statuses of `ticket-tracking` by meaning, not by name. A type may have several labels, such as `bug` and `chore` for a Task; create one more only for the part none of them covers. Follow the repo's naming style. Never rename or delete a label, and never relabel a ticket.
+6. **Templates.** One per ticket type, or per label when a type has several, and one for merge requests, for the people who file by hand. Skip those the repo already has a template for.
 
 Run every command before you write it into `AGENTS.md`; one that writes data runs in a throwaway copy. A command that fails is not written as if it works: report it. A repo with no commands yet gets that section when it has some.
 

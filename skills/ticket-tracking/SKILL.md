@@ -62,6 +62,7 @@ The repo's `AGENTS.md` or `CLAUDE.md` maps these to its labels. Without a mappin
 |---|---|
 | Idea, unclear what the user wants | `/interview-me #<n>` |
 | Idea, clear want, unclear direction | `/idea-refine #<n>` |
+| Idea, clear, but is it worth doing? | `/empirical-research #<n>` |
 | Idea with its conclusions, or a Feature without a spec | `/spec #<n>` |
 | Feature with a spec, no plan | `/plan #<n>` |
 | Ready Task | `/build #<n>` |
@@ -83,7 +84,7 @@ Each conclusion becomes a section in the ticket's **description**, once the user
 |---|---|
 | `interview-me` | `## Intent`: the confirmed statement of intent |
 | `idea-refine` | `## Idea`: the one-pager |
-| Research | `## Research`: each question, its answer and its source |
+| Research | `## Research`: each question, its answer and its source. From `empirical-research`: the claim, the check, its numbers and the verdict |
 | Prototype | `## Prototype`: the question it tested, what it showed, and its branch |
 
 A prototype is throwaway code on its own branch and is never merged. An Idea ends in one of three ways: `/spec` turns the same ticket into a Feature, it turns out small and becomes a Task, or it is closed with the reason.

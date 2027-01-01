@@ -1,6 +1,6 @@
 ---
 name: standards-and-naming
-description: "Settles a design decision or a name by established engineering practice, with the source: finds the rule, pattern or standard term in the repo's own standards, a wiki of engineering books and primary sources, then decides by it, names by it, or audits existing work against it. Use when designing or restructuring modules, services, components, ports, schemas, data models, pipelines or diagrams; when adding or renaming a service, component, class, field, folder or term; when writing a spec, plan or ADR that contains such a choice; when asked what something is called, which pattern or principle applies, or what the standard, conventional or best-practice way is; and when asked to audit work against rules, principles, patterns or a glossary."
+description: "Settles a design decision or a name by established engineering practice, with the source: finds the rule, pattern or standard term in the repo's own standards, a wiki of engineering books and primary sources, then decides by it, names by it, or audits existing work against it. Use when designing or restructuring modules, services, components, ports, schemas, data models, pipelines or diagrams; when adding or renaming a service, component, class, field, folder or term; when writing a spec, plan or ADR that contains such a choice; when asked what something is called, which pattern or principle applies, or what the standard, conventional or best-practice way is; when a coding standard or glossary term is added or changed; and when asked to audit work against rules, patterns or a glossary."
 ---
 
 # Standards and Naming
@@ -15,7 +15,7 @@ Most of what we build has been built before. An engineer who knows that works fr
 - **Name:** something gets a name or a new one, or a name is vague, clashes or confuses
 - **Audit:** existing code, a design, a diagram, a model or a document is checked against rules
 
-**When NOT to use:** the change follows a pattern the repo already has; typos and mechanical edits; the exact API of a library (the `source-driven-development` skill); taste, priority and product direction, which are the user's.
+**When NOT to use:** the change follows a pattern the repo already has; typos and mechanical edits; the exact API of a library (the `source-driven-development` skill); a choice that depends on what the user values (`decision-principles`); product direction, which is the user's.
 
 **Keep it in proportion.** One field needs one lookup and one line. A new module needs every step.
 
@@ -27,7 +27,7 @@ List each decision and each new name. For each, write the problem it solves and 
 
 ### Step 2: Read what is already settled
 
-Read the repo's standards, glossary, domain model and decision records (`AGENTS.md` says where). They come first: apply them, and don't reopen them. When one contradicts the literature, follow the repo and report the contradiction.
+Read the repo's standards, glossary, domain model, principles and decision records (`AGENTS.md` says where). They come first: apply them, and don't reopen them. When one contradicts the literature, follow the repo and report the contradiction.
 
 ### Step 3: Find the rule
 
@@ -50,7 +50,7 @@ A pattern fits when its **problem**, its **parts** and its **costs** match yours
 
 - **Fits:** follow it as described. This is the default, and leaving it needs a reason you can state.
 - **Fits partly:** say what differs, and don't use its name for the thing. A borrowed name promises the whole pattern.
-- **Two fit, or sources disagree:** show both and the sign that decides between them here.
+- **Two fit, or sources disagree:** show both and the sign that decides between them here. If nothing in the sources decides, the `decision-principles` skill does.
 
 ### Step 5: Name it
 
@@ -67,7 +67,7 @@ A new word for the business goes to the user before it is used. Decide technical
 
 ### Step 6: Make it hold
 
-A rule that only this conversation knows will have to be asked for again. In the same change, put a new term in the glossary and a new rule in the coding standards, with its source, where the repo's instructions allow it; otherwise propose the exact line. When a tool can check the rule, prefer the check to the prose.
+A rule that only this conversation knows will have to be asked for again. In the same change, put a new term in the glossary and a new rule in the file that `references/shared/file-responsibilities.md` gives for it, with its source, where the repo's instructions allow it; otherwise propose the exact line. This skill keeps the glossary and `CODING_STANDARDS.md`: a rule that is there already is sharpened, not added again, and one that a tool now checks is removed.
 
 ## Auditing
 
