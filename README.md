@@ -36,6 +36,7 @@ These are for special cases:
 | `/interview-me #20` | You don't know exactly what you want |
 | `/idea-refine #20` | You know what you want, but not which way to go |
 | `/test` | You only want tests; `/build` already writes them |
+| `/simplify` | A task works, and you want its shortcuts, leftovers and dead code cleaned up before `/review` |
 | `/code-simplify` | The code works but is hard to read |
 | `/webperf`, `/a11y` | You want to check a web page's speed or accessibility |
 | `/constraints` | You want to set quality limits for a repo, usually once |
@@ -83,7 +84,7 @@ They load by themselves when a task fits.
 | Plan | `planning-and-task-breakdown` |
 | Build | `incremental-implementation`, `test-driven-development`, `context-engineering`, `source-driven-development`, `doubt-driven-development`, `frontend-ui-engineering`, `api-and-interface-design` |
 | Verify | `browser-testing-with-devtools`, `debugging-and-error-recovery` |
-| Review | `code-review-and-quality`, `code-simplification`, `security-and-hardening`, `performance-optimization`, `accessibility-engineering` |
+| Review | `simplify` (ours), `code-review-and-quality`, `code-simplification`, `security-and-hardening`, `performance-optimization`, `accessibility-engineering` |
 | Ship | `git-workflow-and-versioning`, `ci-cd-and-automation`, `deprecation-and-migration`, `documentation-and-adrs`, `observability-and-instrumentation`, `shipping-and-launch` |
 
 ## Install
