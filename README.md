@@ -73,6 +73,7 @@ They load by themselves when a task fits.
 | Once per repo | `setup-repo` (ours) |
 | Every phase | `using-agent-skills`, `ticket-tracking` (ours) |
 | Any task | `deepen-task` (ours) |
+| To decide, name or audit | `standards-and-naming` (ours): by established rules and terms, from the repo, a wiki of books and primary sources |
 | To explain something | `explain-video` (ours): a narrated video about a concept, code or a system |
 | Define | `interview-me`, `idea-refine`, `spec-driven-development`, `constraint-driven-development` |
 | Plan | `planning-and-task-breakdown` |
